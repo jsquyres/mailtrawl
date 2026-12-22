@@ -15,6 +15,7 @@ final class QuickSearchModel: ObservableObject {
         didSet {
             guard query != oldValue else { return }
             openWhenReady = false
+            if QueryParser.isBlank(query) { dismissSuggestions() }
             search()
         }
     }
@@ -25,8 +26,8 @@ final class QuickSearchModel: ObservableObject {
     @Published var index = 0
     @Published private(set) var focusRequest = 0
 
-    /// From:/to: suggestions for the term at the caret, as in the main window.
-    @Published private(set) var suggestions: [AddressSuggestion] = []
+    /// Suggestions for the value at the caret, as in the main window.
+    @Published private(set) var suggestions: [Suggestion] = []
     @Published var suggestionIndex = 0
     @Published private(set) var caretRequest: AppModel.CaretRequest?
     private var suggestRange: NSRange?
@@ -96,7 +97,6 @@ final class QuickSearchModel: ObservableObject {
             hits = []; total = 0; error = nil; searched = false; index = 0
             shown = nil
             openWhenReady = false
-            dismissSuggestions()
             return
         }
         guard let store = app.service?.store else {
@@ -146,19 +146,17 @@ final class QuickSearchModel: ObservableObject {
         }
     }
 
-    /// After typing: offer names and addresses if the caret is in the value
-    /// of a from:, to:, cc: or bcc: term.
+    /// After typing: offer suggestions for the value at the caret, if there
+    /// are any.
     func edited(caret: Int) {
-        guard let book = app.service?.addressBook,
-              let term = QuerySyntax.addressTerm(in: query, caret: caret) else {
+        guard let (list, range) = app.suggestions(in: query, caret: caret) else {
             dismissSuggestions()
             return
         }
-        let list = book.suggest(term.value, role: term.role)
         if list.map(\.id) != suggestions.map(\.id) { suggestionIndex = 0 }
         suggestions = list
         pointer.rest()
-        suggestRange = list.isEmpty ? nil : term.valueRange
+        suggestRange = range
     }
 
     func dismissSuggestions() {
@@ -189,7 +187,7 @@ final class QuickSearchModel: ObservableObject {
 
     /// Puts a suggestion (the highlighted one when nil) in place of what was
     /// typed, with a space after it, ready for the next term.
-    func accept(_ chosen: AddressSuggestion?) {
+    func accept(_ chosen: Suggestion?) {
         guard let range = suggestRange,
               let s = chosen ?? (suggestions.indices.contains(suggestionIndex) ? suggestions[suggestionIndex] : nil),
               let (text, caret) = AppModel.inserting(s, into: query, at: range) else { return }
@@ -321,12 +319,16 @@ enum QuickSearchLayout {
     /// The red band holding the query field.
     static let field: CGFloat = 64
     static let row: CGFloat = 52
-    static let suggestion: CGFloat = 44
+    /// Names and addresses take two lines, set answers one.
+    static func suggestion(_ s: Suggestion) -> CGFloat {
+        if case .address = s { return 44 }
+        return 30
+    }
     static let message: CGFloat = 48
     static let footer: CGFloat = 30
 
     @MainActor static func height(_ m: QuickSearchModel) -> CGFloat {
-        if !m.suggestions.isEmpty { return field + CGFloat(m.suggestions.count) * suggestion + footer }
+        if !m.suggestions.isEmpty { return field + m.suggestions.reduce(0) { $0 + suggestion($1) } + footer }
         guard m.searched else { return field }
         let body = m.hits.isEmpty ? message : CGFloat(m.hits.count) * row
         return field + body + footer
@@ -385,14 +387,14 @@ struct QuickSearchView: View {
                 VStack(spacing: 0) {
                     ForEach(Array(quick.suggestions.enumerated()), id: \.element.id) { i, s in
                         SuggestionRow(suggestion: s, selected: i == quick.suggestionIndex)
-                            .frame(height: QuickSearchLayout.suggestion)
+                            .frame(height: QuickSearchLayout.suggestion(s))
                             .contentShape(Rectangle())
                             .onTapGesture { quick.accept(s) }
                             .onContinuousHover { if case .active = $0 { quick.suggestionHovered(i) } }
                     }
                 }
                 .accessibilityElement(children: .contain)
-                .accessibilityLabel("Address suggestions")
+                .accessibilityLabel("Suggestions")
                 Text("↑↓ choose · Return or Tab insert · Esc close")
                     .font(.system(size: 11))
                     .foregroundStyle(Theme.slate)

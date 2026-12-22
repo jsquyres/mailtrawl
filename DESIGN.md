@@ -211,7 +211,7 @@ The user supplied the brand artwork in `Branding/` (red edition), and it stays t
 - Results are two-line departures (date | from | subject + preview | folder) under sticky year headers.
 - The selected row inverts to an ink bar, like a lit line on a departure board.
 - Numbers in columns and counts use tabular figures.
-- Structure comes from 1 pt hairlines. Shadows appear only under the window's query field and under what floats: the address-suggestion list and the quick search panel.
+- Structure comes from 1 pt hairlines. Shadows appear only under the window's query field and under what floats: the suggestion list and the quick search panel.
 
 ## Colors
 
@@ -222,7 +222,7 @@ One signal red over paper, ink and slate neutrals. Every neutral has a light and
 - **On-Band White** (`on-band`): the wordmark, band buttons and every other mark placed on the red band. An active band button inverts to a white fill with red text.
 
 ### Neutral
-- **Paper Ground** (`ground` / `ground-dark`): the window ground, the query field's fill, the address-suggestion list, the preview pane and the sticky year headers (which repaint the ground so rows pass under them cleanly).
+- **Paper Ground** (`ground` / `ground-dark`): the window ground, the query field's fill, the suggestion list, the preview pane and the sticky year headers (which repaint the ground so rows pass under them cleanly).
 - **Timetable Ink** (`ink` / `ink-dark`): primary text (including the year route's counts, plain query terms and quoted phrases), and the fill of the ink bar that marks the selected result row and the highlighted suggestion.
 - **On-Ink** (`on-ink` / `on-ink-dark`): text on the ink bar. The bar's secondary text is on-ink at 72% opacity.
 - **Slate** (`slate` / `slate-dark`): secondary text such as times, previews, folders, counts, column and field labels, the status bar, placeholders, gate-screen body copy, and the field names in the query (`from:`, `subject:`, including the colon).
@@ -288,18 +288,18 @@ The content area is split between the results list (default about 60%, draggable
 
 The preview pane, the Full Disk Access screen and the blocked screens pad their content by 24 pt and 40 pt. The empty and blocked screens cap their text at 600–680 pt wide. Density is high: rows have 6 pt vertical padding and 1–2 pt between lines.
 
-The address-suggestion list floats on the shared edges too. Under the query field it starts on the query text's left edge (53 pt in from the window, 6 pt below the field). Under the Fields panel it starts on the From edge, 4 pt below the From or To field it serves.
+The suggestion list floats on the shared edges too. Under the query field it starts on the query text's left edge (53 pt in from the window, 6 pt below the field). Under the Fields panel it starts on the From edge, 4 pt below the From or To field it serves.
 
 ### Named Rules
 **The Shared Edge Rule.** Every new region aligns its content to the `Columns` edges (inset, From, Subject). The query field and status bar (14 pt), the year route (16 pt) and the empty search (40 pt) keep their own insets; no new region invents one.
 
 ## Elevation & Depth
 
-The window is flat and drawn with rules. Surfaces are separated by 1 pt hairlines, the heavy rule under year headers and the one tonal shift to the pale panel. Three shadows exist, each with a stated job. The query field sits on the red band with a soft 1 pt drop (black at 18%, radius 1.5 pt, y 1 pt) so the white field reads as raised paper. The address-suggestion list floats over the route, rows or panel below it, and carries a deeper, diffuse shadow (black at 20%, radius 10 pt, y 4 pt) on top of its hairline border, the same depth role that system menus and popovers play. The quick search panel is a window of its own and has the system's window shadow. Popovers and menus are the system's own.
+The window is flat and drawn with rules. Surfaces are separated by 1 pt hairlines, the heavy rule under year headers and the one tonal shift to the pale panel. Three shadows exist, each with a stated job. The query field sits on the red band with a soft 1 pt drop (black at 18%, radius 1.5 pt, y 1 pt) so the white field reads as raised paper. The suggestion list floats over the route, rows or panel below it, and carries a deeper, diffuse shadow (black at 20%, radius 10 pt, y 4 pt) on top of its hairline border, the same depth role that system menus and popovers play. The quick search panel is a window of its own and has the system's window shadow. Popovers and menus are the system's own.
 
 ### Shadow Vocabulary
 - **Query lift** (`shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)`; ≈ `box-shadow: 0 1px 3px rgba(0,0,0,0.18)`): the query field on the band, nowhere else.
-- **Floating list** (`shadow(color: .black.opacity(0.2), radius: 10, y: 4)`; ≈ `box-shadow: 0 4px 20px rgba(0,0,0,0.2)`): the address-suggestion list, the one custom surface that floats over content within the window.
+- **Floating list** (`shadow(color: .black.opacity(0.2), radius: 10, y: 4)`; ≈ `box-shadow: 0 4px 20px rgba(0,0,0,0.2)`): the suggestion list, the one custom surface that floats over content within the window.
 - **Quick search panel** (the system window shadow, `NSPanel.hasShadow`): the panel, over whatever app is behind it. No custom values.
 
 ### Named Rules
@@ -338,10 +338,11 @@ The signature interaction, 66 pt tall. A YEARS label sits on the left, and on th
 - **Selected:** the whole row fills with ink, text turns on-ink, secondary text is on-ink at 72%, and the row's own rule hides.
 - **Truncation footnote:** 11.5 pt slate text under the list when only the newest matches are shown.
 
-### Address Suggestions
-A floating list of names and addresses for the `from:`, `to:`, `cc:` or `bcc:` value being typed, most-used first. It appears under the query field and under the Fields panel's From and To fields.
+### Suggestions
+A floating list for the value being typed: names and addresses for `from:`, `to:`, `cc:` or `bcc:`, most-used first, or the answers of a field that has a set of them (`is:`, `has:`, `account:`, `folder:`, dates). It appears under the query field and under the Fields panel's From and To fields.
 - **Surface:** 440 pt wide on the paper ground, with a 6 pt corner, a hairline border and the floating-list shadow.
 - **Rows:** two lines, with 6 pt by 12 pt padding. A person row shows the name in 13 pt semibold, with "Any of N addresses with this name" beneath in 11.5 pt slate. An address row shows the name in 13 pt medium with the address beneath (or the bare address at regular weight). A Contacts row shows the card's name in 13 pt semibold, with its address, or "Any of N addresses on their contact card", beneath. Text truncates in the middle. The message count sits right-aligned in 11.5 pt tabular slate, or "no mail" for an address known only from Contacts.
+- **Rows for set answers:** one line, with the same padding. The answer is in 13 pt medium with tabular figures; what it means ("Last month") or its message count sits right-aligned in 11.5 pt tabular slate.
 - **Highlighted:** the same ink bar as the results list, with on-ink text and secondary text at 72%. Moving the pointer onto a row highlights it; a row that appears under a resting pointer is not highlighted.
 - **Footer:** a keyboard hint ("↑↓ choose · Return insert · Esc close") in 10.5 pt slate, 5 pt by 12 pt padding, with a hairline above.
 
@@ -349,7 +350,7 @@ A floating list of names and addresses for the `from:`, `to:`, `cc:` or `bcc:` v
 The ⌃⌘M panel: a borderless window, 680 pt wide, that floats over the current app without activating MailTrawl. It opens centred on the pointer's screen, its top edge 18% of the way down, and grows and shrinks downward from that fixed edge.
 - **Band:** 64 pt of signal red holding the trawler silhouette (30 pt wide, on-band white) and the same white query field as the window: 40 pt high, 8 pt radius, 20 pt text with visible syntax. The field has no lift shadow here.
 - **Results:** up to eight rows of 52 pt, padded 18 pt at the sides. The sender is 13 pt, medium when read and bold when unread, with the date right-aligned in 11.5 pt tabular slate; the subject is below in 12.5 pt slate. The selected row is the ink bar. The pointer selects as in the suggestion list.
-- **Suggestions:** the address-suggestion rows, 44 pt tall, take the place of the results while a list is open.
+- **Suggestions:** the suggestion rows, 44 pt tall, or 30 pt for set answers, take the place of the results while a list is open.
 - **Footer:** 30 pt, a hairline above, 11 pt slate: the match count, the Return hint and an underlined "Show all in MailTrawl". While an unreadable query leaves earlier results showing, the count gives way to the problem in amber.
 
 ### Menu Bar Icon

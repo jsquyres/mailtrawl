@@ -37,6 +37,10 @@ the others. A person row inserts the quoted name (all their addresses); an
 address row inserts that one address. Mail doesn't record Bcc recipients of
 received mail, so `bcc:` searches the same Cc text as `cc:`.
 
+Fields with a set of answers offer them as soon as you type the colon: `is:`,
+`has:`, `account:`, `folder:` and the date fields. For dates, pick Today, Last
+month and so on, or type a year, and a hyphen for its months.
+
 Settings › "Also use Contacts" (off by default) adds macOS Contacts: the
 names and nicknames on your cards match too, and a card with several
 addresses becomes one suggestion that inserts exactly those addresses,
@@ -57,10 +61,9 @@ also opens the window and Settings. Settings can open MailTrawl at login, in
 which case it starts in the menu bar only.
 
 **⌃⌘M**, from any app, opens a Spotlight-style quick search: type a query
-(same syntax, with the same name and address suggestions: Return or Tab
-inserts one, followed by a space, ready for the next term), move with ↑/↓,
-Return opens the message in Mail, ⌘Return shows
-the whole search in the MailTrawl window, Esc or a click elsewhere closes it.
+(same syntax, with the same suggestions: Return or Tab inserts one, followed by a
+space, ready for the next term), move with ↑/↓, Return opens the message in Mail,
+⌘Return shows the whole search in the MailTrawl window, Esc or a click elsewhere closes it.
 Settings can make the shortcut open the full window instead, or turn it off.
 If another app has claimed ⌃⌘M exclusively, Settings says so; macOS doesn't
 report an app that shares it, so if the shortcut does nothing or does two

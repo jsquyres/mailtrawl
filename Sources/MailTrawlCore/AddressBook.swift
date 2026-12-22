@@ -311,9 +311,19 @@ public final class AddressBook: Sendable {
 }
 
 extension QuerySyntax {
-    /// The address term being typed at `caret`, if any: the `from:`, `to:`,
-    /// `cc:` or `bcc:` field it belongs to, the range of its value (to
-    /// replace when a suggestion is chosen) and the value typed so far.
+    /// The value being typed at a caret: the field it belongs to, in lower
+    /// case, its range (to replace when a suggestion is chosen) and what is
+    /// typed so far, which may be nothing.
+    public struct ValueTerm: Sendable, Equatable {
+        public let field: String
+        public let valueRange: NSRange
+        public let value: String
+        /// Whether it begins with a quotation mark, which isn't in `value`.
+        public let quoted: Bool
+    }
+
+    /// The address term being typed: a value of `from:`, `to:`, `cc:` or
+    /// `bcc:` with something to look for.
     public struct AddressTerm: Sendable, Equatable {
         public let role: AddressRole
         public let valueRange: NSRange
@@ -339,15 +349,19 @@ extension QuerySyntax {
     }
 
     public static func addressTerm(in s: String, caret: Int) -> AddressTerm? {
+        guard let t = valueTerm(in: s, caret: caret), let role = addressFields[t.field],
+              t.value.contains(where: { $0.isLetter || $0.isNumber }) else { return nil }
+        return AddressTerm(role: role, valueRange: t.valueRange, value: t.value)
+    }
+
+    public static func valueTerm(in s: String, caret: Int) -> ValueTerm? {
         let ns = s as NSString
         guard caret >= 0, caret <= ns.length else { return nil }
         // The last field name that ends at or before the caret.
         guard let field = spans(s).last(where: { $0.kind == .field && NSMaxRange($0.range) <= caret }) else { return nil }
         let name = ns.substring(with: NSRange(location: field.range.location, length: field.range.length - 1)).lowercased()
-        guard let role = addressFields[name] else { return nil }
         let start = NSMaxRange(field.range)
         let typed = ns.substring(with: NSRange(location: start, length: caret - start))
-        guard !typed.isEmpty else { return nil }
         var end = caret
         if typed.hasPrefix("\"") {
             // A quoted value being typed: no closing quote yet.
@@ -372,10 +386,13 @@ extension QuerySyntax {
                   })
             else { return nil }
             while end < ns.length, let u = Unicode.Scalar(ns.character(at: end)),
-                  !CharacterSet.whitespaces.contains(u), u != "(", u != ")" { end += 1 }
+                  !CharacterSet.whitespaces.contains(u), u != "(", u != ")", u != "\"" { end += 1 }
+            // A field typed in front of text already there: whether that is
+            // its value or the next term, nobody has said.
+            if typed.isEmpty, end > caret || (end < ns.length && [0x22, 0x28].contains(ns.character(at: end))) { return nil }
         }
         let value = typed.hasPrefix("\"") ? String(typed.dropFirst()) : typed
-        guard value.contains(where: { $0.isLetter || $0.isNumber }) else { return nil }
-        return AddressTerm(role: role, valueRange: NSRange(location: start, length: end - start), value: value)
+        return ValueTerm(field: name, valueRange: NSRange(location: start, length: end - start), value: value,
+                         quoted: typed.hasPrefix("\""))
     }
 }

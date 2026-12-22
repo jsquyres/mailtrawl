@@ -435,11 +435,79 @@ struct SuggestionTests {
         #expect(!t.model.suggestionCommand(.accept, queryField: true)) // Return is Return again
     }
 
+    /// Fields with set answers offer them as soon as the colon is typed.
+    @Test func keywordAnswers() throws {
+        let t = try TestApp()
+        type("apple is:", t)
+        #expect(t.model.suggestions.map(\.queryValue) == ["unread", "read", "flagged", "unflagged"])
+        #expect(t.model.suggestionCommand(.down, queryField: true))
+        #expect(t.model.suggestionCommand(.accept, queryField: true))
+        #expect(t.model.query == "apple is:read ")
+        // Typed in full: Return searches.
+        type("apple is:unrea", t)
+        #expect(t.model.suggestions.count == 1)
+        type("apple is:unread", t)
+        #expect(!t.model.suggestionCommand(.accept, queryField: true))
+        type("subject:", t)
+        #expect(t.model.suggestions.isEmpty)
+    }
+
+    /// The index's folders, and only the accounts that are indexed.
+    @Test func foldersAndAccountsAreOffered() async throws {
+        let t = try TestApp()
+        t.model.refreshLists()
+        #expect(await settle { !t.model.folders.isEmpty })
+        type("in:", t)
+        #expect(t.model.suggestions.map(\.queryValue) == ["INBOX"])
+        let known = AppModel.answers(accounts: [
+            .init(id: "1", name: "Work Mail", included: true, indexedCount: 5),
+            .init(id: "2", name: "Old", included: false, indexedCount: 0),
+        ], folders: [], years: nil)
+        #expect(known.suggest("account", "").map(\.queryValue) == ["\"Work Mail\""])
+    }
+
+    @Test func quickSearchOffersAnswersToo() throws {
+        let t = try TestApp()
+        let quick = QuickSearchModel(app: t.model)
+        quick.query = "has:"
+        quick.edited(caret: 4)
+        #expect(quick.command(.accept))
+        #expect(quick.query == "has:attachment ")
+        #expect(quick.suggestions.isEmpty)
+    }
+
+    /// Mail arriving while the list is open leaves it alone.
+    @Test func anIndexUpdateKeepsTheListOpen() throws {
+        let t = try TestApp()
+        let quick = QuickSearchModel(app: t.model)
+        quick.query = "is:"
+        quick.edited(caret: 3)
+        #expect(quick.command(.down))
+        quick.refresh()
+        #expect(quick.suggestions.count == 4)
+        #expect(quick.suggestionIndex == 1)
+        quick.query = ""
+        #expect(quick.suggestions.isEmpty)
+    }
+
+    /// A year's twelve months must fit on a small screen.
+    @Test func monthsFitTheQuickPanel() throws {
+        let t = try TestApp()
+        let quick = QuickSearchModel(app: t.model)
+        quick.query = "on:2025-"
+        quick.edited(caret: 8)
+        #expect(quick.suggestions.count == 12)
+        #expect(QuickSearchLayout.height(quick) <= 480)
+    }
+
     @Test func fieldsPanelTarget() async throws {
         let t = try await app()
         t.model.editForm { $0.from = "joe" }
         t.model.formAddressEdited(.from)
-        let s = try #require(t.model.suggestions.first)
+        guard case .address(let s)? = t.model.suggestions.first else {
+            Issue.record("no address suggested")
+            return
+        }
         #expect(!t.model.suggestionCommand(.accept, queryField: true))
         #expect(t.model.suggestionCommand(.accept, form: .from))
         #expect(t.model.form.from == s.formValue)

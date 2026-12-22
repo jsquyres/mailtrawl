@@ -22,7 +22,7 @@ marks is the literal on-screen wording, with `{…}` for inserted values.
 7. The search language
 8. Running a search
 9. The Fields form
-10. Address suggestions
+10. Suggestions
 11. Keeping the index current
 12. App behaviour
 13. The main window
@@ -89,7 +89,7 @@ collide with `MailTrawl`.
 Suggested files in the core: `MailLibrary` (Mail's store), `MIME`, `HTMLText`,
 `SQLite` (thin wrapper), `IndexStore`, `Indexer` (one pass), `IndexService`
 (scheduling), `Query` (parser and SQL compiler), `QuerySyntax` (colouring and
-caret analysis), `SearchForm`, `AddressBook`, `YearRange`.
+caret analysis), `SearchForm`, `AddressBook`, `KeywordChoices`, `YearRange`.
 
 ### SQLite wrapper
 
@@ -453,7 +453,12 @@ field doesn't turn a moving limit into a fixed one.
 Typing in the text field must not rewrite the text field, even if the form would
 write the query differently.
 
-## 10. Address suggestions
+## 10. Suggestions
+
+Both query fields offer what can be put for the value being typed: names and addresses
+for the address fields, and the answers themselves for fields that have a set of them.
+
+### Names and addresses
 
 While a `from:`, `sender:`, `to:`, `cc:` or `bcc:` value is typed, offer names and
 addresses, up to eight.
@@ -492,10 +497,47 @@ denied.
 **Finding the term at the caret.** Take the last field name that ends at or before
 the caret. A quoted value runs to its closing quote, unless that quote opens a
 later phrase (a known field name lies between, or a term follows the quote
-directly). An unquoted value may be up to four plain words with the caret in the
-last, so a full name can be typed without quotes. Offer nothing for an empty value.
+directly). An unquoted value ends at a space, parenthesis or quotation mark, but may be up to four plain
+words with the caret in the last, so a full name can be typed without quotes. Offer nothing for an empty value.
 In the form, the whole From or To box is the value and is replaced; offer nothing once it is a
 finished quoted name or contains ` OR `.
+
+### Fields with set answers
+
+These are offered from the moment the colon is typed, up to eight, narrowed as you type.
+Fields that take any text (`subject:`, `body:`, `attachment:`) offer nothing.
+
+| Field | Offers | At the right |
+| --- | --- | --- |
+| `is:` | unread, read, flagged, unflagged | |
+| `has:` | attachment | |
+| `account:` | indexed accounts, by name; two of the same name once | messages |
+| `folder:`, `in:`, `mailbox:`, `label:` | the folder paths of indexed accounts, hidden folders included | |
+| `after:`, `since:`, `before:`, `until:`, `on:`, `date:` | dates, below | what it is |
+| `newer_than:`, `older_than:` | 1d, 1w, 2w, 1m, 3m, 6m, 1y, 2y; after a number up to 999, that many d, w, m and y | "2 weeks" |
+
+- **Dates.** With nothing or a word typed ("last m"): Today, Yesterday, This month, Last
+  month, This year, Last year, each inserting its date (`2026-03-31`, `2026-03`, `2026`).
+  After a figure: the archive's years that begin with it, newest first. After a year and a
+  hyphen: that year's months ("March 2024"), all twelve, or up to this one. `2024-1` is January
+  as it stands, so January comes first, then October to December.
+- **Matching.** `is:`, `has:` and dates by their beginning. Accounts and folders if they contain
+  the text, ignoring case and accents: the whole name first, then a last path part that begins
+  with it, then any other part that does, then the rest, each in the Finder's order. Leave out
+  names with a quotation mark, which a search can't express.
+- **Part of a name.** `folder:2019` is a search for every folder with that in its name. When that
+  is more than one, and none is called just that, offer what's typed first, with "Any folder with
+  this in its name" ("Any account …"), so that Return doesn't narrow the search unasked.
+- When what's typed is the only answer left, just as a search would match it (accents count, and
+  a name with a space needs its quotes), offer nothing, so that Return searches.
+- Find the value as above, but an empty one counts, unless something other than a space or a
+  closing parenthesis follows the caret: whether that text is the value, nobody has said.
+- An index update leaves an open list alone.
+- Values with a space or parenthesis are inserted in quotes. As ever, `folder:` and `account:`
+  match anywhere in the name, so `folder:INBOX` also finds a folder inside INBOX.
+- The Fields panel has menus and calendars for these instead.
+
+### Inserting
 
 **Inserting** replaces the value's range and leaves the caret after one following
 space (use a space already there). The range belongs to the query text it was
@@ -675,8 +717,9 @@ correctly.
 
 440 pt wide, floating: 53 pt from the window's left edge and 6 pt under the query
 field, or on the From column 4 pt under the form's From or To field. 6 pt corners,
-hairline, shadow (20% black, radius 10, y 4). Two-line rows with the count at the
-right, then "↑↓ choose · Return insert · Esc close". Moving through it doesn't
+hairline, shadow (20% black, radius 10, y 4). Two-line rows for names and addresses, with
+the count at the right; one-line rows for set answers, 13 pt medium, with their note or count
+at the right in 11.5 pt slate; then "↑↓ choose · Return insert · Esc close". Moving through it doesn't
 change the query until one is accepted. It closes when its field loses focus, after
 0.3 s so that a click on a row lands first.
 
@@ -804,7 +847,8 @@ of the visible height down. It grows downward from a fixed top edge.
 - A 64 pt red band with the trawler silhouette and a 40 pt query field, "Search mail".
 - Up to eight 52 pt rows: sender (13 pt, bold when unread) and date; then subject
   (12.5 pt). The date is a time today, "Dec 14" this year, "Dec 14, 2021" before.
-- While suggestions are open, 44 pt suggestion rows in their place.
+- While suggestions are open, their rows in place of the results: 44 pt for names and addresses,
+  30 pt for set answers.
 - A 30 pt footer (the suggestion list has its own hint there): count, "↩ Open in Mail", "⌘↩ Show all in MailTrawl". An error replaces
   the count while older results stay. With none to keep, the error stands alone in amber, or
   "No messages match."
@@ -1007,8 +1051,8 @@ your archive by year. Click a year to search it, or drag across years for a rang
 | `has:attachment` | has attachments |
 | `is:unread  is:read  is:flagged` | status |
 
-"Terms are combined with AND. Typing a from:, to:, cc: or bcc: value suggests names and
-addresses. Open a result with a double-click or Return."
+"Terms are combined with AND. As you type a value, MailTrawl suggests people,
+accounts, folders, dates and statuses. Open a result with a double-click or Return."
 
 **Why the Fields panel can't show a query**, besides those in section 9:
 
