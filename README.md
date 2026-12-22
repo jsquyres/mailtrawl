@@ -109,8 +109,16 @@ It uses the app's index unless given `--index PATH`. `search`, `stats`,
 `accounts` and `suggest` only read, and stop with an error if there is no
 index there or another version of MailTrawl made it.
 
-Tests: `swift test`. They use made-up mail in temporary folders, never your own.
+Tests: `scripts/run-tests.sh`, which is `swift test` and fails on compiler
+warnings too. They use made-up mail in temporary folders, never your own.
 `MAILTRAWL_LIVE_TESTS=1 swift test` adds one that waits for real file events.
+
+## Contributing
+
+Changes come in through pull requests, with every commit signed off
+(`git commit -s`). [AGENTS.md](AGENTS.md) has the conventions, for people and
+coding agents alike; [SPEC.md](SPEC.md) describes what MailTrawl does in
+detail.
 
 ## How it works
 
