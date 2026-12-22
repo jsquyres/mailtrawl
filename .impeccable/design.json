@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T16:41:23+00:00",
+  "title": "Design System: MailTrawl",
+  "extensions": {
+    "colorMeta": {
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(54.9% 0.223 26)",
+        "tonalRamp": [
+          "oklch(15% 0.102 26)",
+          "oklch(26% 0.136 26)",
+          "oklch(38% 0.171 26)",
+          "oklch(49% 0.206 26)",
+          "oklch(61% 0.206 26)",
+          "oklch(72% 0.171 26)",
+          "oklch(84% 0.136 26)",
+          "oklch(95% 0.102 26)"
+        ],
+        "appearance": "both"
+      },
+      "on-band": {
+        "role": "primary",
+        "displayName": "On-Band White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "both"
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Paper Ground",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "light"
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Paper Ground (Dark)",
+        "canonical": "oklch(18.6% 0.003 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.002 248)",
+          "oklch(38% 0.002 248)",
+          "oklch(49% 0.002 248)",
+          "oklch(61% 0.002 248)",
+          "oklch(72% 0.002 248)",
+          "oklch(84% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ],
+        "appearance": "dark"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Timetable Ink",
+        "canonical": "oklch(19.1% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "light"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Timetable Ink (Dark)",
+        "canonical": "oklch(94.9% 0.002 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.001 248)",
+          "oklch(38% 0.001 248)",
+          "oklch(49% 0.002 248)",
+          "oklch(61% 0.002 248)",
+          "oklch(72% 0.001 248)",
+          "oklch(84% 0.001 248)",
+          "oklch(95% 0.001 248)"
+        ],
+        "appearance": "dark"
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On-Ink",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "light"
+      },
+      "on-ink-dark": {
+        "role": "neutral",
+        "displayName": "On-Ink (Dark)",
+        "canonical": "oklch(18.6% 0.003 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.002 248)",
+          "oklch(38% 0.002 248)",
+          "oklch(49% 0.002 248)",
+          "oklch(61% 0.002 248)",
+          "oklch(72% 0.002 248)",
+          "oklch(84% 0.002 248)",
+          "oklch(95% 0.001 248)"
+        ],
+        "appearance": "dark"
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "oklch(49.6% 0.016 248)",
+        "tonalRamp": [
+          "oklch(15% 0.007 248)",
+          "oklch(26% 0.010 248)",
+          "oklch(38% 0.012 248)",
+          "oklch(49% 0.015 248)",
+          "oklch(61% 0.015 248)",
+          "oklch(72% 0.012 248)",
+          "oklch(84% 0.010 248)",
+          "oklch(95% 0.007 248)"
+        ],
+        "appearance": "light"
+      },
+      "slate-dark": {
+        "role": "neutral",
+        "displayName": "Slate (Dark)",
+        "canonical": "oklch(71.2% 0.015 248)",
+        "tonalRamp": [
+          "oklch(15% 0.007 248)",
+          "oklch(26% 0.009 248)",
+          "oklch(38% 0.011 248)",
+          "oklch(49% 0.014 248)",
+          "oklch(61% 0.014 248)",
+          "oklch(72% 0.011 248)",
+          "oklch(84% 0.009 248)",
+          "oklch(95% 0.007 248)"
+        ],
+        "appearance": "dark"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Pale Panel",
+        "canonical": "oklch(97.0% 0.002 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.001 248)",
+          "oklch(38% 0.001 248)",
+          "oklch(49% 0.002 248)",
+          "oklch(61% 0.002 248)",
+          "oklch(72% 0.001 248)",
+          "oklch(84% 0.001 248)",
+          "oklch(95% 0.001 248)"
+        ],
+        "appearance": "light"
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Pale Panel (Dark)",
+        "canonical": "oklch(23.4% 0.005 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 248)",
+          "oklch(26% 0.003 248)",
+          "oklch(38% 0.004 248)",
+          "oklch(49% 0.005 248)",
+          "oklch(61% 0.005 248)",
+          "oklch(72% 0.004 248)",
+          "oklch(84% 0.003 248)",
+          "oklch(95% 0.002 248)"
+        ],
+        "appearance": "dark"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(92.1% 0.005 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(26% 0.003 258)",
+          "oklch(38% 0.004 258)",
+          "oklch(49% 0.004 258)",
+          "oklch(61% 0.004 258)",
+          "oklch(72% 0.004 258)",
+          "oklch(84% 0.003 258)",
+          "oklch(95% 0.002 258)"
+        ],
+        "appearance": "light"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (Dark)",
+        "canonical": "oklch(31.1% 0.007 248)",
+        "tonalRamp": [
+          "oklch(15% 0.003 248)",
+          "oklch(26% 0.004 248)",
+          "oklch(38% 0.005 248)",
+          "oklch(49% 0.006 248)",
+          "oklch(61% 0.006 248)",
+          "oklch(72% 0.005 248)",
+          "oklch(84% 0.004 248)",
+          "oklch(95% 0.003 248)"
+        ],
+        "appearance": "dark"
+      },
+      "heavy-rule": {
+        "role": "neutral",
+        "displayName": "Heavy Rule",
+        "canonical": "oklch(19.1% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "light"
+      },
+      "heavy-rule-dark": {
+        "role": "neutral",
+        "displayName": "Heavy Rule (Dark)",
+        "canonical": "oklch(93.1% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ],
+        "appearance": "dark"
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Track Grey",
+        "canonical": "oklch(84.9% 0.009 248)",
+        "tonalRamp": [
+          "oklch(15% 0.004 248)",
+          "oklch(26% 0.005 248)",
+          "oklch(38% 0.007 248)",
+          "oklch(49% 0.008 248)",
+          "oklch(61% 0.008 248)",
+          "oklch(72% 0.007 248)",
+          "oklch(84% 0.005 248)",
+          "oklch(95% 0.004 248)"
+        ],
+        "appearance": "light"
+      },
+      "track-dark": {
+        "role": "neutral",
+        "displayName": "Track Grey (Dark)",
+        "canonical": "oklch(40.3% 0.011 248)",
+        "tonalRamp": [
+          "oklch(15% 0.005 248)",
+          "oklch(26% 0.007 248)",
+          "oklch(38% 0.008 248)",
+          "oklch(49% 0.010 248)",
+          "oklch(61% 0.010 248)",
+          "oklch(72% 0.008 248)",
+          "oklch(84% 0.007 248)",
+          "oklch(95% 0.005 248)"
+        ],
+        "appearance": "dark"
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control Graphite",
+        "canonical": "oklch(31.8% 0.011 248)",
+        "tonalRamp": [
+          "oklch(15% 0.005 248)",
+          "oklch(26% 0.007 248)",
+          "oklch(38% 0.009 248)",
+          "oklch(49% 0.010 248)",
+          "oklch(61% 0.010 248)",
+          "oklch(72% 0.009 248)",
+          "oklch(84% 0.007 248)",
+          "oklch(95% 0.005 248)"
+        ],
+        "appearance": "light"
+      },
+      "control-dark": {
+        "role": "neutral",
+        "displayName": "Control Graphite (Dark)",
+        "canonical": "oklch(66.3% 0.015 248)",
+        "tonalRamp": [
+          "oklch(15% 0.007 248)",
+          "oklch(26% 0.009 248)",
+          "oklch(38% 0.012 248)",
+          "oklch(49% 0.014 248)",
+          "oklch(61% 0.014 248)",
+          "oklch(72% 0.012 248)",
+          "oklch(84% 0.009 248)",
+          "oklch(95% 0.007 248)"
+        ],
+        "appearance": "dark"
+      },
+      "mark": {
+        "role": "functional",
+        "displayName": "Highlighter Yellow",
+        "canonical": "oklch(90.9% 0.163 97)",
+        "tonalRamp": [
+          "oklch(15% 0.074 97)",
+          "oklch(26% 0.099 97)",
+          "oklch(38% 0.125 97)",
+          "oklch(49% 0.150 97)",
+          "oklch(61% 0.150 97)",
+          "oklch(72% 0.125 97)",
+          "oklch(84% 0.099 97)",
+          "oklch(95% 0.074 97)"
+        ],
+        "appearance": "light"
+      },
+      "mark-dark": {
+        "role": "functional",
+        "displayName": "Highlighter Yellow (Dark)",
+        "canonical": "oklch(50.5% 0.103 92)",
+        "tonalRamp": [
+          "oklch(15% 0.047 92)",
+          "oklch(26% 0.063 92)",
+          "oklch(38% 0.079 92)",
+          "oklch(49% 0.095 92)",
+          "oklch(61% 0.095 92)",
+          "oklch(72% 0.079 92)",
+          "oklch(84% 0.063 92)",
+          "oklch(95% 0.047 92)"
+        ],
+        "appearance": "dark"
+      },
+      "warning": {
+        "role": "functional",
+        "displayName": "Amber Warning",
+        "canonical": "oklch(57.0% 0.138 57)",
+        "tonalRamp": [
+          "oklch(15% 0.063 57)",
+          "oklch(26% 0.084 57)",
+          "oklch(38% 0.106 57)",
+          "oklch(49% 0.127 57)",
+          "oklch(61% 0.127 57)",
+          "oklch(72% 0.106 57)",
+          "oklch(84% 0.084 57)",
+          "oklch(95% 0.063 57)"
+        ],
+        "appearance": "light"
+      },
+      "warning-dark": {
+        "role": "functional",
+        "displayName": "Amber Warning (Dark)",
+        "canonical": "oklch(82.0% 0.152 73)",
+        "tonalRamp": [
+          "oklch(15% 0.069 73)",
+          "oklch(26% 0.093 73)",
+          "oklch(38% 0.117 73)",
+          "oklch(49% 0.140 73)",
+          "oklch(61% 0.140 73)",
+          "oklch(72% 0.117 73)",
+          "oklch(84% 0.093 73)",
+          "oklch(95% 0.069 73)"
+        ],
+        "appearance": "dark"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Full Disk Access gate title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "State titles: empty search count, No messages match, blocked states."
+      },
+      "query": {
+        "displayName": "Query",
+        "purpose": "Query field text and placeholder in the red band."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Message subject at the top of the preview pane."
+      },
+      "year": {
+        "displayName": "Year",
+        "purpose": "Sticky year headers; tabular."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "Preview body text; line spacing +3 pt, max 560 pt wide."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Result rows: sender and subject (weight shifts with read state)."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Unread senders and subjects."
+      },
+      "date": {
+        "displayName": "Date",
+        "purpose": "Row date (day + month); tabular."
+      },
+      "snippet": {
+        "displayName": "Snippet",
+        "purpose": "Preview line under each subject; form-field text."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Status bar, folder names, counts, footnotes; tabular."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked column heads and field labels only."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Literal query syntax: example queries and the echoed query."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "MailTrawl on the band."
+      }
+    },
+    "shadows": [
+      {
+        "name": "query-lift",
+        "value": "0 1px 3px rgba(0,0,0,0.18)",
+        "purpose": "The query field on the red band. SwiftUI: shadow(color: .black.opacity(0.18), radius: 1.5, y: 1)."
+      },
+      {
+        "name": "floating-list",
+        "value": "0 4px 20px rgba(0,0,0,0.2)",
+        "purpose": "The address-suggestion list floating over content; always with its hairline border. SwiftUI: shadow(color: .black.opacity(0.2), radius: 10, y: 4)."
+      },
+      {
+        "name": "quick-panel",
+        "value": "system window shadow",
+        "purpose": "The quick search panel over other apps, drawn by macOS. AppKit: NSPanel.hasShadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-change",
+        "value": "150ms ease-out",
+        "purpose": "Fields panel opacity transition; the only custom motion. Everything else is native."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "list-wide",
+        "value": "720pt",
+        "purpose": "Results-list width at which Folder gets its own column; below it, folder folds under the sender."
+      },
+      {
+        "name": "list-min",
+        "value": "460pt"
+      },
+      {
+        "name": "preview-min",
+        "value": "340pt"
+      },
+      {
+        "name": "window-min",
+        "value": "860x520pt"
+      }
+    ],
+    "platform": "macOS (SwiftUI, macOS 14+); type in points, SF Pro; dynamic light/dark colour pairs via -dark keys.",
+    "branding": [
+      {
+        "asset": "Branding/AppIcon/",
+        "use": "Bundle icon (made full-bleed for macOS 26 at build) and 64pt on the Full Disk Access screen.",
+        "ownership": "user-supplied; place as supplied, never restyle or imitate"
+      },
+      {
+        "asset": "Branding/MailTrawlWelcome.png",
+        "use": "Empty search screen only, beside the example queries, max 320pt wide (260pt stacked).",
+        "ownership": "user-supplied; place as supplied, never restyle or imitate"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Search Band",
+      "kind": "custom",
+      "refersTo": "search-band",
+      "description": "Signal-red band with wordmark, band buttons and the large query field (field names slate, operators red, the rest ink); the window's title bar.",
+      "html": "<div class=\"ds-band\"><div class=\"ds-band-top\"><span class=\"ds-dots\"><i></i><i></i><i></i></span><span class=\"ds-wordmark\">MailTrawl</span><span class=\"ds-band-spacer\"></span><button class=\"ds-band-btn\" aria-pressed=\"false\">Fields</button><button class=\"ds-band-btn ds-icon\" aria-label=\"Search syntax\">?</button></div><label class=\"ds-query\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#5B636B\" stroke-width=\"2.4\" stroke-linecap=\"round\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5 21 21\"/></svg><span class=\"ds-q\" tabindex=\"0\"><span class=\"ds-f\">from:</span>sean <span class=\"ds-op\">(</span><span class=\"ds-f\">subject:</span>\"red slippers\" <span class=\"ds-op\">OR</span> invoice<span class=\"ds-op\">)</span> <span class=\"ds-op\">-</span><span class=\"ds-f\">in:</span>Trash</span></label></div>",
+      "css": ".ds-band{background:#D5001C;padding:0 14px 14px;font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif} .ds-band-top{display:flex;align-items:center;gap:10px;height:30px;padding-right:0} .ds-dots{display:flex;gap:8px;width:70px} .ds-dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)} .ds-wordmark{color:#fff;font-size:13px;font-weight:700} .ds-band-spacer{flex:1} .ds-band-btn{font:600 12px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.85);border-radius:5px;min-width:22px;height:20px;padding:0 9px;cursor:pointer} .ds-band-btn.ds-icon{padding:0} .ds-band-btn:hover{background:rgba(255,255,255,.12)} .ds-band-btn[aria-pressed=true]{background:#fff;color:#D5001C} .ds-query{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;margin-top:4px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.18)} .ds-q{flex:1;outline:0;font:400 20px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#141414;white-space:nowrap;overflow:hidden} .ds-q .ds-f{color:#5B636B} .ds-q .ds-op{color:#D5001C;font-weight:700} .ds-query:focus-within{box-shadow:0 1px 3px rgba(0,0,0,.18)}"
+    },
+    {
+      "name": "Band Button (on)",
+      "kind": "button",
+      "refersTo": "band-button-on",
+      "description": "Active band toggle: inverts to white fill with red text.",
+      "html": "<div class=\"ds-bb-wrap\"><button class=\"ds-bb ds-bb-on\">Fields</button><button class=\"ds-bb\">Fields</button></div>",
+      "css": ".ds-bb-wrap{background:#D5001C;padding:12px;display:flex;gap:10px} .ds-bb{font:600 12px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.85);border-radius:5px;height:20px;padding:0 9px;cursor:pointer} .ds-bb:hover{background:rgba(255,255,255,.12)} .ds-bb-on{background:#fff;color:#D5001C} .ds-bb-on:hover{background:#fff}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "System bordered-prominent button tinted signal red; one per view (Open in Mail).",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M9 15 15 9M10 9h5v5\"/></svg>Open in Mail</button> <button class=\"ds-btn-secondary\">Copy Link</button>",
+      "css": ".ds-btn-primary,.ds-btn-secondary{font:400 13px -apple-system, 'SF Pro Text', system-ui, sans-serif;height:22px;padding:0 10px;border-radius:5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer} .ds-btn-primary{background:#D5001C;color:#fff;border:0} .ds-btn-primary:hover{background:#BC0018} .ds-btn-primary:active{background:#A00014} .ds-btn-secondary{background:#fff;color:#141414;border:1px solid #C9CED3} .ds-btn-secondary:hover{background:#F4F5F6} .ds-btn-primary:focus-visible,.ds-btn-secondary:focus-visible{outline:2px solid #141414;outline-offset:2px}"
+    },
+    {
+      "name": "Result Rows",
+      "kind": "custom",
+      "refersTo": "result-row",
+      "description": "Two-line departures on the shared grid under a sticky year header; the selected row inverts to an ink bar.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-colhead\"><span>Date</span><span>From</span><span>Subject</span><span>Folder</span></div><div class=\"ds-yearhead\"><b>2025</b><span>106 messages</span></div><div class=\"ds-row ds-sel\"><div><b>Dec 29</b><small>3:36 PM</small></div><div class=\"ds-from\"><i></i>Sender Name</div><div><b>Your <mark>order</mark> has shipped</b><small>A short preview of the message text…</small></div><div class=\"ds-folder\">Archive/2025</div></div><div class=\"ds-row\"><div><b>Dec 27</b><small>12:55 PM</small></div><div class=\"ds-from\">Sender Name</div><div><span class=\"ds-subj\">Quarterly <mark>order</mark> summary</span><small>Another preview line, in slate…</small></div><div class=\"ds-folder\">Archive/2025</div></div></div>",
+      "css": ".ds-list{font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif;background:#fff;color:#141414;width:640px} .ds-colhead,.ds-row{display:grid;grid-template-columns:64px 180px 1fr 132px;column-gap:14px;padding:6px 24px} .ds-colhead{border-bottom:1px solid #E3E5E8} .ds-colhead span{font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#5B636B} .ds-yearhead{display:flex;justify-content:space-between;align-items:baseline;margin:0 24px;padding:10px 0 4px;border-bottom:1px solid #141414} .ds-yearhead b{font-size:15px;font-variant-numeric:tabular-nums} .ds-yearhead span{font-size:11px;color:#5B636B;font-variant-numeric:tabular-nums} .ds-row{align-items:baseline;box-shadow:inset 24px -1px 0 #fff,inset 0 -1px 0 #E3E5E8;cursor:default} .ds-row:hover{background:#F4F5F6} .ds-row b,.ds-row .ds-subj{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-row div:first-child b{font-weight:700;font-variant-numeric:tabular-nums} .ds-row .ds-subj{font-weight:500} .ds-row small{display:block;font-size:12px;color:#5B636B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-row div:first-child small{font-size:10.5px;font-variant-numeric:tabular-nums} .ds-from{font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px} .ds-from i{width:6px;height:6px;border-radius:50%;background:currentColor} .ds-folder{font-size:11px;color:#5B636B} .ds-row mark{background:#FFE14D;color:inherit} .ds-sel{background:#141414;color:#fff;box-shadow:none} .ds-sel:hover{background:#141414} .ds-sel small,.ds-sel .ds-folder{color:rgba(255,255,255,.72)} .ds-sel mark{background:#FFE04D;color:#000}"
+    },
+    {
+      "name": "Year Route",
+      "kind": "custom",
+      "refersTo": "year-route",
+      "description": "Years as stations on one line; size and count show matches, the thick red stretch is the searched range.",
+      "html": "<div class=\"ds-route\"><span class=\"ds-route-label\">Years</span><svg viewBox=\"0 0 420 66\" width=\"420\" height=\"66\" font-family=\"-apple-system,system-ui\" font-size=\"10.5\" text-anchor=\"middle\"><line x1=\"34\" y1=\"34\" x2=\"386\" y2=\"34\" stroke=\"#C9CED3\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"210\" y1=\"34\" x2=\"298\" y2=\"34\" stroke=\"#D5001C\" stroke-width=\"5\" stroke-linecap=\"round\"/><g fill=\"#5B636B\"><text x=\"34\" y=\"60\">2021</text><text x=\"122\" y=\"60\">2022</text><text x=\"210\" y=\"60\">2023</text><text x=\"298\" y=\"60\">2024</text><text x=\"386\" y=\"60\">2025</text><text x=\"34\" y=\"16\">40</text><text x=\"122\" y=\"16\">15</text><text x=\"386\" y=\"16\">220</text></g><g fill=\"#141414\" font-weight=\"600\"><text x=\"210\" y=\"16\">262</text><text x=\"298\" y=\"16\">106</text></g><g fill=\"#fff\" stroke-width=\"2\"><circle cx=\"34\" cy=\"34\" r=\"5\" stroke=\"#C9CED3\"/><circle cx=\"122\" cy=\"34\" r=\"4.5\" stroke=\"#C9CED3\"/><circle cx=\"210\" cy=\"34\" r=\"8.5\" stroke=\"#D5001C\"/><circle cx=\"298\" cy=\"34\" r=\"6.5\" stroke=\"#D5001C\"/><circle cx=\"386\" cy=\"34\" r=\"8\" stroke=\"#C9CED3\"/></g></svg><a class=\"ds-route-all\" href=\"#\">All years</a></div>",
+      "css": ".ds-route{display:flex;align-items:center;height:66px;background:#fff;font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif;border-bottom:1px solid #E3E5E8} .ds-route-label{width:58px;padding-left:16px;font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#5B636B} .ds-route svg{font-variant-numeric:tabular-nums;cursor:pointer} .ds-route-all{width:76px;padding-right:16px;text-align:right;font-size:11.5px;color:#141414;text-decoration:underline} .ds-route-all:hover{color:#5B636B} .ds-route-all:focus-visible{outline:2px solid #141414;outline-offset:2px}"
+    },
+    {
+      "name": "Address Suggestions",
+      "kind": "custom",
+      "refersTo": "suggestion-list",
+      "description": "Floating from:/to: name and address list under the query field or the Fields panel; highlighted row is the ink bar.",
+      "html": "<div class=\"ds-sug\" role=\"listbox\"><div class=\"ds-sug-row ds-on\" role=\"option\"><span><b>Sean Example</b><small>Any of 3 addresses with this name</small></span><em>1,204</em></div><div class=\"ds-sug-row\" role=\"option\"><span><b class=\"ds-m\">Sean Example</b><small>sean@example.com</small></span><em>866</em></div><div class=\"ds-sug-row\" role=\"option\"><span><b class=\"ds-r\">news@example.org</b></span><em>41</em></div><div class=\"ds-sug-foot\">↑↓ choose · Return insert · Esc close</div></div>",
+      "css": ".ds-sug{width:440px;background:#fff;border:1px solid #E3E5E8;border-radius:6px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.2);font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif;color:#141414} .ds-sug-row{display:flex;align-items:baseline;gap:12px;padding:6px 12px;cursor:default} .ds-sug-row span{flex:1;min-width:0} .ds-sug-row b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .ds-sug-row b.ds-m{font-weight:500} .ds-sug-row b.ds-r{font-weight:400} .ds-sug-row small{display:block;font-size:11.5px;color:#5B636B;margin-top:1px} .ds-sug-row em{font-style:normal;font-size:11.5px;color:#5B636B;font-variant-numeric:tabular-nums} .ds-sug-row:hover{background:#141414;color:#fff} .ds-sug-row:hover small,.ds-sug-row:hover em{color:rgba(255,255,255,.72)} .ds-on{background:#141414;color:#fff} .ds-on small,.ds-on em{color:rgba(255,255,255,.72)} .ds-sug:has(.ds-sug-row:hover) .ds-on:not(:hover){background:transparent;color:#141414} .ds-sug:has(.ds-sug-row:hover) .ds-on:not(:hover) small,.ds-sug:has(.ds-sug-row:hover) .ds-on:not(:hover) em{color:#5B636B} .ds-sug-foot{padding:5px 12px;border-top:1px solid #E3E5E8;font-size:10.5px;color:#5B636B}"
+    },
+    {
+      "name": "Quick Search Panel",
+      "kind": "custom",
+      "refersTo": "quick-panel",
+      "description": "The ⌃⌘M panel over other apps: 680pt wide, 12pt radius, a 64pt red band with the boat and the query field, 52pt two-line rows, a 30pt footer. The selected row is the ink bar.",
+      "html": "<div class=\"ds-quick\"><div class=\"ds-quick-band\"><span class=\"ds-quick-field\">invoice</span></div><div class=\"ds-quick-row ds-quick-on\"><b>Sean Lee</b><time>Dec 14</time><span>Invoice for March</span></div><div class=\"ds-quick-row\"><b>Joanne Park</b><time>Dec 9</time><span>Re: invoice</span></div><div class=\"ds-quick-foot\"><span>2 messages</span><span>↩ Open in Mail</span></div></div>",
+      "css": ".ds-quick{width:680px;background:#fff;color:#141414;border:1px solid #E3E5E8;border-radius:12px;overflow:hidden;font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif} .ds-quick-band{background:#D5001C;height:64px;padding:0 12px;display:flex;align-items:center} .ds-quick-field{flex:1;height:40px;border-radius:8px;background:#fff;padding:0 12px;font-size:20px;line-height:40px} .ds-quick-row{height:52px;padding:0 18px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 12px;font-size:13px} .ds-quick-row b{font-weight:500} .ds-quick-row span{grid-column:1/-1;font-size:12.5px;color:#5B636B} .ds-quick-row time{font-size:11.5px;color:#5B636B;font-variant-numeric:tabular-nums} .ds-quick-on{background:#141414;color:#fff} .ds-quick-on span,.ds-quick-on time{color:rgba(255,255,255,.72)} .ds-quick-foot{height:30px;padding:0 18px;border-top:1px solid #E3E5E8;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5B636B}"
+    },
+    {
+      "name": "Fields Panel",
+      "kind": "input",
+      "refersTo": "fields-panel",
+      "description": "Optional structured view of the query on the pale panel, labels and fields aligned to the results grid.",
+      "html": "<div class=\"ds-fields\"><label class=\"ds-frow\"><span>From</span><input placeholder=\"name or address\"></label><label class=\"ds-frow\"><span>Subject</span><input placeholder=\"words in the subject\"></label><label class=\"ds-frow\"><span>Dates</span><span class=\"ds-date\"><input type=\"checkbox\" checked> Jan 1, 2024</span></label></div>",
+      "css": ".ds-fields{background:#F4F5F6;padding:12px 24px;display:grid;gap:8px;font-family:-apple-system, 'SF Pro Text', system-ui, sans-serif;border-bottom:1px solid #E3E5E8} .ds-frow{display:flex;align-items:center;gap:14px;height:24px} .ds-frow>span:first-child{width:64px;font-size:10.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#5B636B} .ds-frow input:not([type]){width:180px;height:20px;padding:0 8px;font:400 12px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#141414;background:#fff;border:1px solid #C9CED3;border-radius:5px} .ds-frow input::placeholder{color:#5B636B} .ds-frow input:not([type]):focus-visible{outline:2px solid #2E3338;outline-offset:0} .ds-date{font-size:12.5px;font-weight:600;color:#141414;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:4px} .ds-date input{accent-color:#2E3338}"
+    },
+    {
+      "name": "Inline Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "Why the Fields panel is disabled: paper ground, 6pt radius, hairline border, slate info icon.",
+      "html": "<div class=\"ds-notice\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#5B636B\"/><path d=\"M12 10.5v7M12 6.5v.5\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg><span>This search uses OR, which the fields can't show. Keep editing the search above, or start over.</span><button>Clear Search</button></div>",
+      "css": ".ds-notice{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border:1px solid #E3E5E8;border-radius:6px;font:400 12px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#141414} .ds-notice button{font:400 11px -apple-system, 'SF Pro Text', system-ui, sans-serif;height:18px;padding:0 8px;border:1px solid #C9CED3;border-radius:4px;background:#fff;color:#141414;cursor:pointer} .ds-notice button:hover{background:#F4F5F6} .ds-notice button:focus-visible{outline:2px solid #141414;outline-offset:2px}"
+    },
+    {
+      "name": "Status Bar",
+      "kind": "nav",
+      "refersTo": "status-bar",
+      "description": "Quiet index state left, count and timing right; red only for the indexing bar, amber for failure.",
+      "html": "<div class=\"ds-status\"><span class=\"ds-act\"><span class=\"ds-bar\"><i style=\"width:62%\"></i></span>Indexing 170,412 of 275,000</span><span class=\"ds-sp\"></span><a href=\"#\">Trash &amp; Junk hidden</a><span>368 messages · 381 ms</span></div>",
+      "css": ".ds-status{display:flex;align-items:center;gap:12px;height:26px;padding:0 14px;background:#fff;border-top:1px solid #E3E5E8;font:400 11.5px -apple-system, 'SF Pro Text', system-ui, sans-serif;font-variant-numeric:tabular-nums;color:#5B636B} .ds-sp{flex:1} .ds-act{display:flex;align-items:center;gap:8px} .ds-bar{width:110px;height:4px;border-radius:2px;background:#E3E5E8;overflow:hidden} .ds-bar i{display:block;height:100%;background:#D5001C} .ds-status a{color:#5B636B;text-decoration:underline} .ds-status a:hover{color:#141414} .ds-status a:focus-visible{outline:2px solid #141414;outline-offset:2px}"
+    },
+    {
+      "name": "Warning",
+      "kind": "custom",
+      "refersTo": "warning",
+      "description": "Errors and warnings: amber with the exclamation-triangle, never red.",
+      "html": "<div class=\"ds-warn\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\"><path d=\"M12 2.5 23 21.5H1z\" fill=\"#B25E00\"/><path d=\"M12 9v6M12 18v.5\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>MailTrawl can't read that search</div><p class=\"ds-warn-detail\">Unmatched parenthesis after subject:</p>",
+      "css": ".ds-warn{display:flex;align-items:center;gap:7px;font:600 17px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#B25E00} .ds-warn-detail{margin:8px 0 0;font:400 13px -apple-system, 'SF Pro Text', system-ui, sans-serif;color:#5B636B}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board",
+    "overview": "MailTrawl answers every search the way a Swiss railway timetable answers \"when is the next train\": one strict tabular date column, a single signal-red line, years drawn as stations along it, and black ink on white paper. Hierarchy comes from type size and weight and from hairline rules, never from boxes, cards or coloured fills. The window is dense on purpose. A long dig through years of mail should show as many dated rows as fit, each with the same fixed furniture.\n\nThe system is native macOS through and through: SF Pro at a tight point scale, standard HIG controls (checkboxes, pop-up buttons, rounded-border fields, the bordered-prominent button), a hidden title bar whose traffic lights sit inside the red band. The palette is a dynamic light/dark pair for every neutral. Red alone stays identical in both appearances, because it is the brand and the route, not a state.\n\nThe world explicitly rejects the category default: a grey Mail clone with a blue accent and a search field tucked into a toolbar. The query field is the product, so it is large and sits on the band, not in a toolbar.\n\nThe user supplied the brand artwork in `Branding/` (red edition), and it stays theirs. The app icon (`Branding/AppIcon/`, made full-bleed at build time for macOS 26) is the bundle icon and appears at 64 × 64 pt on the Full Disk Access screen. The transparent welcome illustration (`Branding/MailTrawlWelcome.png`) appears only on the empty search screen, beside the example queries, at up to 320 pt wide (260 pt when the layout stacks). Both are placed as supplied. Neither is a style source.",
+    "keyCharacteristics": [
+      "A full-width signal-red band at the top carries the traffic lights, the wordmark and a large white query field. As you type, the query shows its own structure: field names in slate, operators in red.",
+      "The year route is a horizontal line of stations, one per year. Station size and the figure above each station show match counts, and the searched range is drawn in thick red.",
+      "Results are two-line departures (date | from | subject + preview | folder) under sticky year headers.",
+      "The selected row inverts to an ink bar, like a lit line on a departure board.",
+      "Every number uses tabular figures.",
+      "Structure comes from 1 pt hairlines. Shadows appear only under the query field, the floating address-suggestion list and the quick search panel."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Line Rule",
+        "body": "Signal red belongs to the band, the year route, the primary action and indexing progress. The query's operators are red because they are part of the band: the field is the band's paper inset, and red there shows the query's structure. Nothing else is red: no links, no selection, no badges, no errors, and no red syntax anywhere outside the band's query field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Amber, Never Red Rule",
+        "body": "Every error and warning is amber with an exclamation-triangle icon. Red never signals a problem.",
+        "section": "colors"
+      },
+      {
+        "name": "The Graphite Controls Rule",
+        "body": "Standard controls take the control graphite tint, not red and not a custom accent, so the red stays rare.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that appears (dates, times, counts, timings, years, step numbers) uses monospaced digits.",
+        "section": "typography"
+      },
+      {
+        "name": "The Column-Head Rule",
+        "body": "Uppercase tracked labels name a column or a field and nothing else. They never sit above a headline as decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Literal Syntax Rule",
+        "body": "Query syntax shown as an example or echo is set in SF Mono, so it reads as something you can type.",
+        "section": "typography"
+      },
+      {
+        "name": "The Visible Syntax Rule",
+        "body": "In the live query field, field names with their colon are slate, operators (`OR`, `|`, `AND`, a negating `-`, parentheses) are signal red and bold, and everything else, quoted phrases included, stays ink. Styling is applied as attributes only and never changes the text itself. Text inside quotes is never tinted as syntax.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Edge Rule",
+        "body": "Every new region aligns its content to the `Columns` edges (inset, From, Subject). No region invents its own left margin.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Depth is conveyed by 1 pt rules and the ink bar, not shadows. A shadow is allowed only for the query lift, or for a transient surface that floats over other content (the suggestion list, the quick search panel), and even then the hairline border stays. In-flow regions never get a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep signal red (#D5001C) to the band (including the query's operators), the year route, the single primary action and indexing progress.",
+      "Do set every number with tabular figures (`Font.tabular`).",
+      "Do align new regions to the `Columns` grid: 24 pt inset, 14 pt gap, the date column at 64 pt and the from column at 180 pt.",
+      "Do separate regions with 1 pt hairlines (`rule`) and mark year breaks with the heavy rule.",
+      "Do show errors and warnings in amber with the exclamation-triangle symbol.",
+      "Do define every new colour as a light/dark pair in `Theme`, and check it in both appearances.",
+      "Do limit motion to native behaviour plus 150 ms ease-out state changes (the Fields panel fades in and out).",
+      "Do place the user's artwork exactly as supplied: the app icon as the bundle icon and on the access screen, and the welcome illustration on the empty search screen only."
+    ],
+    "donts": [
+      "Don't use red for errors, links, selection, badges or ordinary controls, or tint query syntax red outside the band's query field.",
+      "Don't build hierarchy with cards, boxed groups or tinted fills. Use size, weight and rules.",
+      "Don't add shadows beyond the query field's lift, the floating suggestion list's and the quick search panel's, and never to in-flow regions.",
+      "Don't move the query into a toolbar search field or recolour the band to grey with a blue accent.",
+      "Don't use uppercase tracked labels as eyebrows above headlines. They name columns and fields only.",
+      "Don't redraw, restyle, recolour or imitate the branding artwork, and don't use the welcome illustration anywhere but the empty search screen."
+    ]
+  }
+}
