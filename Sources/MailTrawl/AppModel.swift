@@ -785,7 +785,7 @@ final class AppModel: ObservableObject {
                 AccountChoice(id: $0.id, name: $0.name, included: !excluded.contains($0.id),
                               indexedCount: indexed[$0.id] ?? 0)
             }
-            let folders = store.folders()
+            let folders = store.folders(excluding: excluded)
             let names = known.filter { !excluded.contains($0.id) }.map(\.name)
             await MainActor.run { [weak self] in
                 guard let self, generation == self.listsGeneration else { return }

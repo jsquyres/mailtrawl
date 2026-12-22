@@ -62,6 +62,17 @@ struct IndexStoreTests {
         return t
     }
 
+    /// Folders of an account that isn't indexed have nothing to find.
+    @Test func foldersOfIndexedAccountsOnly() throws {
+        let t = try TempIndex()
+        func box(_ id: Int64, _ account: String, _ folder: String) -> MailLibrary.Mailbox {
+            MailLibrary.Mailbox(id: id, url: "imap://\(account)/\(folder)", accountID: account, folder: folder, dataDir: nil)
+        }
+        try t.store.syncMailboxes([box(1, "a", "INBOX"), box(2, "b", "INBOX"), box(3, "b", "Old")], accountNames: [:])
+        #expect(t.store.folders() == ["INBOX", "Old"])
+        #expect(t.store.folders(excluding: ["b"]) == ["INBOX"])
+    }
+
     @Test func searchOrderAndDedupe() throws {
         let t = try populated()
         let r = try t.store.search("invoice")

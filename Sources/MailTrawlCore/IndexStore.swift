@@ -418,11 +418,14 @@ public final class IndexStore: @unchecked Sendable {
         return out
     }
 
-    /// Distinct folder paths, for the Fields panel's folder menu.
-    public func folders() -> [String] {
+    /// Distinct folder paths, to choose from. Folders found only in the
+    /// accounts left out hold nothing to search.
+    public func folders(excluding accounts: Set<String> = []) -> [String] {
         var out: [String] = []
-        try? counter.prepare("SELECT DISTINCT folder FROM mailboxes WHERE folder != '' ORDER BY folder COLLATE NOCASE")
-            .forEach { out.append($0.string(0)) }
+        let sql = "SELECT DISTINCT folder, account_id FROM mailboxes WHERE folder != '' ORDER BY folder COLLATE NOCASE, folder"
+        try? counter.prepare(sql).forEach { r in
+            if !accounts.contains(r.string(1)), out.last != r.string(0) { out.append(r.string(0)) }
+        }
         return out
     }
 
