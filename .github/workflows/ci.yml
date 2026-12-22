@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+# The job names below are the checks that .github/rulesets/main.json requires.
+jobs:
+  commits:
+    name: Commits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The branch itself: the default is a trial merge with main.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the scripts
+        run: |
+          shellcheck scripts/*.sh
+          scripts/test-check-commits.sh
+          scripts/test-version.sh
+      - name: Check each commit's message
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: scripts/check-commits.sh "$BASE" HEAD
+
+  test:
+    name: Tests
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test the scripts with macOS's own bash and tools
+        run: |
+          scripts/test-check-commits.sh
+          scripts/test-version.sh
+      - name: Test every commit
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: scripts/test-commits.sh "$BASE" HEAD
+      - name: Test
+        if: github.event_name != 'pull_request'
+        run: swift test
+
+  app:
+    name: App
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Build the app as a release does
+        run: RELEASE=1 ARCHS="arm64 x86_64" scripts/build-app.sh --zip

@@ -112,6 +112,12 @@ index there or another version of MailTrawl made it.
 Tests: `swift test`. They use made-up mail in temporary folders, never your own.
 `MAILTRAWL_LIVE_TESTS=1 swift test` adds one that waits for real file events.
 
+## Contributing
+
+Changes come in through pull requests. [AGENTS.md](AGENTS.md) has the
+conventions, for people and coding agents alike; [SPEC.md](SPEC.md) describes
+what MailTrawl does in detail.
+
 ## How it works
 
 - **Which messages exist:** Mail's `Envelope Index` SQLite database, opened
