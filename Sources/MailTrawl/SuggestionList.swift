@@ -1,9 +1,8 @@
 import SwiftUI
 import MailTrawlCore
 
-/// Names and addresses for the from:/to: value being typed, most-used
-/// first. A person row searches by name (every address that carries it);
-/// an address row searches that one address.
+/// What can be put for the value being typed: names and addresses, most-used
+/// first, or the answers a field such as is: or folder: takes.
 struct SuggestionList: View {
     @EnvironmentObject var model: AppModel
 
@@ -32,11 +31,52 @@ struct SuggestionList: View {
         .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Theme.rule))
         .shadow(color: .black.opacity(0.2), radius: 10, y: 4)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Address suggestions")
+        .accessibilityLabel("Suggestions")
     }
 }
 
 struct SuggestionRow: View {
+    let suggestion: Suggestion
+    let selected: Bool
+
+    var body: some View {
+        switch suggestion {
+        case .address(let a): AddressRow(suggestion: a, selected: selected)
+        case .choice(let c): ChoiceRow(choice: c, selected: selected)
+        }
+    }
+}
+
+/// One line: the answer, and at the right what it means or how many
+/// messages it stands for.
+private struct ChoiceRow: View {
+    let choice: KeywordChoice
+    let selected: Bool
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(choice.value)
+                .font(.tabular(13, .medium))
+                .lineLimit(1)
+                .truncationMode(.middle)
+            Spacer(minLength: 8)
+            Text(choice.count.map { $0.formatted() } ?? choice.detail)
+                .font(.tabular(11.5))
+                .foregroundStyle(selected ? Theme.onInk.opacity(0.72) : Theme.slate)
+                .help(choice.count.map { "\($0.formatted()) messages" } ?? "")
+        }
+        .foregroundStyle(selected ? Theme.onInk : Theme.ink)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(selected ? Theme.ink : Color.clear)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A person row searches by name (every address that carries it); an address
+/// row searches that one address.
+private struct AddressRow: View {
     let suggestion: AddressSuggestion
     let selected: Bool
 

@@ -39,6 +39,7 @@ MailTrawl indexes Mail.app's own local store (read-only) instead of making a sec
 - **Results:** sender, subject with a short preview, folder(s), date; copies of one message in several folders appear once. Trash/Junk/Spam excluded unless asked for.
 - **Quick search:** ⌃⌘M from any app opens a small panel over it, with its own query and the top results. Return opens the message in Mail, ⌘Return carries the search to the full window, Esc closes it. The shortcut can open the full window instead, or be turned off. This is the quick-lookup path; the window is for deep digging.
 - **Address suggestions:** while a `from:`, `to:`, `cc:` or `bcc:` value is typed (and in the panel's From and To fields), names and addresses are offered from the mail already in Mail, most-used first. macOS Contacts is an optional extra source, off by default and only ever read.
+- **Set answers:** `is:`, `has:`, `account:`, `folder:` and the date fields list their answers as soon as the colon is typed, so nobody has to remember the words or the date format.
 - **Preview pane:** selecting a result shows the message's text inside MailTrawl so the user can confirm it before opening it in Mail.
 - **Accounts:** the user chooses which Mail accounts are indexed; accounts added later are indexed by default.
 - Mail's on-disk format is private to Apple and may change between macOS versions.

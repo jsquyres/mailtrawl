@@ -169,7 +169,7 @@ struct SyntaxHelp: View {
                     }
                 }
             }
-            Text("Terms are combined with AND. Typing a from:, to:, cc: or bcc: value suggests names and addresses. Open a result with a double-click or Return.")
+            Text("Terms are combined with AND. As you type a value, MailTrawl suggests people, accounts, folders, dates and statuses. Open a result with a double-click or Return.")
                 .fixedSize(horizontal: false, vertical: true)
                 .font(.callout)
                 .foregroundStyle(.secondary)

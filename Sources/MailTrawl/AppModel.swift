@@ -488,12 +488,12 @@ final class AppModel: ObservableObject {
         formBlockedReason = nil
     }
 
-    // MARK: Address suggestions
+    // MARK: Suggestions
 
     /// The Fields panel's address fields.
     enum FormAddress: Hashable { case from, to }
 
-    /// Where the open suggestion list belongs: the value of an address term
+    /// Where the open suggestion list belongs: the value of a term
     /// in the query (its range, to replace), or a Fields panel field.
     enum SuggestTarget: Equatable {
         case query(NSRange)
@@ -506,7 +506,7 @@ final class AppModel: ObservableObject {
     /// is inserted). `id` makes each request distinct.
     struct CaretRequest: Equatable { let id: Int; let location: Int }
 
-    @Published private(set) var suggestions: [AddressSuggestion] = []
+    @Published private(set) var suggestions: [Suggestion] = []
     @Published private(set) var suggestTarget: SuggestTarget?
     /// The query the open list was made for; its range means nothing in another.
     private var suggestQuery = ""
@@ -514,7 +514,7 @@ final class AppModel: ObservableObject {
     @Published var suggestionIndex = 0
     @Published private(set) var queryCaretRequest: CaretRequest?
 
-    private func showSuggestions(_ list: [AddressSuggestion], for target: SuggestTarget) {
+    private func showSuggestions(_ list: [Suggestion], for target: SuggestTarget) {
         guard !list.isEmpty else { dismissSuggestions(); return }
         if list.map(\.id) != suggestions.map(\.id) { suggestionIndex = 0 }
         suggestions = list
@@ -535,15 +535,39 @@ final class AppModel: ObservableObject {
         suggestionIndex = 0
     }
 
-    /// The query was edited by typing; offer suggestions if the caret is in
-    /// the value of a from:/to:/cc:/bcc: term.
+    /// The answers known for account:, folder: and the like.
+    static func answers(accounts: [AccountChoice], folders: [String], years: ClosedRange<Int>?) -> KeywordChoices {
+        KeywordChoices(accounts: accounts.filter(\.included).map { ($0.name, $0.indexedCount) },
+                       folders: folders, years: years)
+    }
+
+    /// What to offer for the value being typed at `caret` in a query, and the
+    /// range to replace with it; nil when there is nothing. Quick search
+    /// uses this too.
+    func suggestions(in query: String, caret: Int) -> (list: [Suggestion], range: NSRange)? {
+        let list: [Suggestion]
+        let range: NSRange
+        if let term = QuerySyntax.addressTerm(in: query, caret: caret) {
+            list = service?.addressBook?.suggest(term.value, role: term.role).map(Suggestion.address) ?? []
+            range = term.valueRange
+        } else if let term = QuerySyntax.valueTerm(in: query, caret: caret) {
+            list = Self.answers(accounts: accounts, folders: folders, years: archiveYears)
+                .suggest(term.field, term.value, quoted: term.quoted).map(Suggestion.choice)
+            range = term.valueRange
+        } else {
+            return nil
+        }
+        return list.isEmpty ? nil : (list, range)
+    }
+
+    /// The query was edited by typing; offer suggestions for the value at the
+    /// caret, if there are any.
     func queryEdited(caret: Int) {
-        guard let book = service?.addressBook,
-              let term = QuerySyntax.addressTerm(in: query, caret: caret) else {
+        guard let (list, range) = suggestions(in: query, caret: caret) else {
             if case .query = suggestTarget { dismissSuggestions() }
             return
         }
-        showSuggestions(book.suggest(term.value, role: term.role), for: .query(term.valueRange))
+        showSuggestions(list, for: .query(range))
     }
 
     /// A Fields panel address field was edited by typing.
@@ -556,7 +580,7 @@ final class AppModel: ObservableObject {
             dismissSuggestions()
             return
         }
-        showSuggestions(book.suggest(value, role: field == .from ? .from : .to), for: .form(field))
+        showSuggestions(book.suggest(value, role: field == .from ? .from : .to).map(Suggestion.address), for: .form(field))
     }
 
     /// Keyboard handling while a list is open. Returns false when there is
@@ -580,7 +604,7 @@ final class AppModel: ObservableObject {
 
     /// `query` with a suggestion's value in place of `range` and a space
     /// after it, and where the caret goes: ready for the next term.
-    static func inserting(_ s: AddressSuggestion, into query: String, at range: NSRange) -> (String, Int)? {
+    static func inserting(_ s: Suggestion, into query: String, at range: NSRange) -> (String, Int)? {
         let ns = query as NSString
         guard NSMaxRange(range) <= ns.length else { return nil }
         let after = NSMaxRange(range)
@@ -592,7 +616,7 @@ final class AppModel: ObservableObject {
 
     /// Puts a suggestion (the highlighted one when nil) into the query or
     /// the Fields panel.
-    func acceptSuggestion(_ chosen: AddressSuggestion?) {
+    func acceptSuggestion(_ chosen: Suggestion?) {
         guard let target = suggestTarget,
               let s = chosen ?? (suggestions.indices.contains(suggestionIndex) ? suggestions[suggestionIndex] : nil)
         else { return }
@@ -603,10 +627,9 @@ final class AppModel: ObservableObject {
             query = text
             requestQueryFocus()
             queryCaretRequest = CaretRequest(id: (queryCaretRequest?.id ?? 0) + 1, location: caret)
-        case .form(.from):
-            editForm { $0.from = s.formValue }
-        case .form(.to):
-            editForm { $0.to = s.formValue }
+        case .form(let field):
+            guard case .address(let a) = s else { return } // the form's lists have nothing else
+            editForm { if field == .from { $0.from = a.formValue } else { $0.to = a.formValue } }
         }
     }
 
