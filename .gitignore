@@ -1,0 +1,9 @@
+.build/
+build/
+*.xcodeproj/xcuserdata/
+.swiftpm/
+.DS_Store
+.claude/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
