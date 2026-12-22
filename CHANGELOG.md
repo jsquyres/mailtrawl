@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/jsquyres/mailtrawl/compare/v0.1.0...v0.2.0) (2026-12-22)
+
+
+### Features
+
+* suggest accounts, folders, dates and statuses ([510cf57](https://github.com/jsquyres/mailtrawl/commit/510cf579f18670999b40d454369f55c8eb23df87))
+
+
+### Bug Fixes
+
+* leave out folders of accounts that aren't indexed ([0c7106b](https://github.com/jsquyres/mailtrawl/commit/0c7106b77c41c3b8a1304fa5ea7910d65863c561))
+
 ## 0.1.0 (2026-12-22)
 
 
