@@ -1,0 +1,67 @@
+name: Release
+
+# Keeps a release pull request up to date with what is on main. Merging it
+# tags the version and starts a draft release, which is published once the
+# app is attached to it.
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    name: Release Please
+    # Until the GitHub App is set up (see AGENTS.md) there is nothing to do.
+    if: vars.RELEASE_APP_CLIENT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      created: ${{ steps.release.outputs.release_created }}
+      tag: ${{ steps.release.outputs.tag_name }}
+    steps:
+      # GitHub starts no workflows for a pull request opened with the
+      # built-in token, and it could then never pass the required checks.
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        id: app
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
+        id: release
+        with:
+          token: ${{ steps.app.outputs.token }}
+
+  publish:
+    name: Publish the app
+    needs: release-please
+    if: needs.release-please.outputs.created == 'true'
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag }}
+          persist-credentials: false
+      - name: Build the app
+        run: |
+          test "$TAG" = "v$(cat version.txt)"
+          RELEASE=1 ARCHS="arm64 x86_64" scripts/build-app.sh --zip
+      - name: Attach it and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "$TAG" "build/MailTrawl-$(cat version.txt).zip" --clobber
+          gh release edit "$TAG" --draft=false

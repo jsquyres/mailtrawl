@@ -195,7 +195,34 @@ These checks must pass, on a branch that is up to date with `main`:
 Say in the description what the series does and how you tried it. Settle every
 review thread. Pull requests are merged by rebasing, never by squashing.
 
+## Releases
+
+Release Please keeps a pull request titled `chore(main): release X.Y.Z` with the next
+version and the changelog. Merge it to release: it tags `vX.Y.Z`, and
+`.github/workflows/release.yml` builds the app, attaches `MailTrawl-X.Y.Z.zip`
+and publishes the release. Don't edit `version.txt`, `CHANGELOG.md` or
+`.release-please-manifest.json` by hand. If publishing fails, the release stays a
+draft; run the failed job again.
+
 ### Setting up the repository
 
-Once, by its owner: run `scripts/setup-github.sh`. It applies the settings and the
-rules in `.github/rulesets`. Run it again after changing them.
+Once, by its owner:
+
+1. Create a [GitHub App](https://github.com/settings/apps/new) for Release Please.
+   It is needed because GitHub starts no checks for pull requests made with a
+   workflow's own token.
+   - Turn off **Webhook → Active**.
+   - Under **Repository permissions**, set **Contents**, **Issues** and **Pull
+     requests** to *Read and write*.
+   - Let it be installed **only on this account**.
+   - Once it exists, generate a private key, and install the app on this
+     repository only.
+2. Store its client ID and private key, then delete the downloaded key:
+
+   ```sh
+   gh variable set RELEASE_APP_CLIENT_ID --repo jsquyres/mailtrawl --body '<client ID>'
+   gh secret set RELEASE_APP_PRIVATE_KEY --repo jsquyres/mailtrawl < '<downloaded key>.pem'
+   ```
+
+3. Run `scripts/setup-github.sh`. It applies the settings and the rules in
+   `.github/rulesets`. Run it again after changing them.

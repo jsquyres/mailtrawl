@@ -881,6 +881,12 @@ build shows that it isn't the release: `0.1.0-dev (a2d0c94)`, with the commit, o
 `MailTrawl-0.1.0-dev.zip`. `scripts/version.sh` works it out. It goes into `Info.plist` as
 `MailTrawlVersion`; the two standard keys hold the plain number, as macOS expects.
 
+**Releases.** Release Please keeps a pull request with the next version, worked out from the
+Conventional Commits on `main`, and its changelog. Merging it tags `v<version>` and starts a
+draft release; a workflow builds the app for Apple silicon and Intel, attaches the zip and
+publishes. Released apps are signed ad hoc and not notarized. CI and the rules for `main` are
+described in `AGENTS.md`.
+
 **Icon.** macOS 26 frames icons that aren't full-bleed, so a script scales the supplied
 artwork by 1.2 about its centre over its own background colour. Never alter the original.
 

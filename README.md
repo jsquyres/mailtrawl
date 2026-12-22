@@ -66,6 +66,26 @@ If another app has claimed ⌃⌘M exclusively, Settings says so; macOS doesn't
 report an app that shares it, so if the shortcut does nothing or does two
 things, look for another app using it. It needs no Accessibility or Input Monitoring permission.
 
+## Installing
+
+MailTrawl runs on macOS 14 or later, on Apple silicon and Intel.
+
+1. Download `MailTrawl-<version>.zip` from the
+   [latest release](https://github.com/jsquyres/mailtrawl/releases/latest),
+   unzip it and move MailTrawl to your Applications folder.
+2. Open MailTrawl. macOS refuses, because releases aren't notarized by Apple.
+   Click **Done**, not "Move to Trash".
+3. Open System Settings → **Privacy & Security** and scroll down to Security.
+   Next to the message that MailTrawl was blocked, click **Open Anyway**, and
+   confirm with your password.
+4. MailTrawl opens and asks for **Full Disk Access**, which it needs to read
+   Mail's folder. Click **Open System Settings** and turn on MailTrawl in the
+   list. It continues by itself.
+
+macOS takes each new version for a new app, so repeat these steps after an
+update. If MailTrawl is already in the Full Disk Access list, first select it
+there and remove it with the − button, then add the new one with +.
+
 ## Building
 
 Requires macOS 14+ and Swift 6.
