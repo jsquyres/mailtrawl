@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 (2026-12-22)
+
+
+### Features
+
+* **app:** add the MailTrawl app ([010cefb](https://github.com/jsquyres/mailtrawl/commit/010cefbfc4e0c5b4de0ae30fb30d5bcec7a8c00a))
+* **cli:** add mailtrawl-cli ([5441c62](https://github.com/jsquyres/mailtrawl/commit/5441c626d69713171da7317ae07632977dafe7cd))
+* **core:** add a Gmail-style search language ([bd9ad30](https://github.com/jsquyres/mailtrawl/commit/bd9ad30ea1d1d999f3aa181a4ddc1974e135a38e))
+* **core:** index mail and keep the index current ([92c16f5](https://github.com/jsquyres/mailtrawl/commit/92c16f5e01c623ec0682ed87be792b6ee1549b03))
+* **core:** read the mail that Mail.app stores ([6f8b382](https://github.com/jsquyres/mailtrawl/commit/6f8b38226680f94a74207182c5299fa29b0a34ef))
