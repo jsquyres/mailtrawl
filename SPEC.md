@@ -686,8 +686,8 @@ Optional; fades over 150 ms. Panel ground, 12 pt vertical padding, 24 pt rows 8 
 apart, in three groups: From, To, Without, starting on the Date edge with fields on
 the From edge; Subject, Has words, Dates on the Subject edge; Folder, Account and
 the check boxes on the preview's text edge. Prompts: "name or address", "words to
-exclude", "words in the subject", "anywhere in the message". Menus start with "Any
-folder" and "Any account", and keep a value typed in the query that isn't in the
+exclude", "words in the subject", "anywhere in the message". Menus list what indexed accounts have. They start
+with "Any folder" and "Any account", and keep a value typed in the query that isn't in the
 list.
 
 Each date has a check box, a value ("any start" and "today" when off) and a popover
