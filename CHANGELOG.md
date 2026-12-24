@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jsquyres/mailtrawl/compare/v0.2.0...v0.3.0) (2026-12-24)
+
+
+### Features
+
+* choose the shortcut that opens MailTrawl ([4ce8715](https://github.com/jsquyres/mailtrawl/commit/4ce87151446658e763c24f2fbd23164b00e5f399))
+
 ## [0.2.0](https://github.com/jsquyres/mailtrawl/compare/v0.1.0...v0.2.0) (2026-12-22)
 
 
