@@ -5,43 +5,35 @@ import Carbon.HIToolbox
 /// needs no Accessibility or Input Monitoring permission: the system
 /// delivers only this key combination to MailTrawl, and nothing else.
 @MainActor
-final class HotKey {
-    private var ref: EventHotKeyRef?
-    private let id: UInt32
+enum HotKey {
+    /// Why macOS wouldn't register the keys, for Settings.
+    struct Refused: Error { let reason: String }
+
     private static var handlers: [UInt32: () -> Void] = [:]
     private static var nextID: UInt32 = 1
     private static var installed = false
 
-    /// Why registration failed, for Settings; nil when registered.
-    let failure: String?
-
-    /// `keyCode` is a virtual key code (kVK_…); `modifiers` are Carbon
-    /// modifier flags (cmdKey, controlKey, optionKey, shiftKey).
-    init(keyCode: Int, modifiers: Int, handler: @escaping () -> Void) {
-        Self.installHandler()
-        id = Self.nextID
-        Self.nextID += 1
+    /// Calls `handler` whenever the keys are pressed, in any app, until the
+    /// closure that this returns is called.
+    static func register(_ shortcut: Shortcut, handler: @escaping () -> Void) throws -> () -> Void {
+        installHandler()
+        let id = nextID
+        nextID += 1
         var ref: EventHotKeyRef?
         let hotKeyID = EventHotKeyID(signature: OSType(0x4D54_524C), id: id) // 'MTRL'
         // Exclusive, so that macOS reports another app's exclusive claim to
         // the same keys. One that didn't ask for exclusivity goes unnoticed.
-        let status = RegisterEventHotKey(UInt32(keyCode), UInt32(modifiers), hotKeyID,
+        let status = RegisterEventHotKey(UInt32(shortcut.keyCode), UInt32(shortcut.modifiers), hotKeyID,
                                          GetApplicationEventTarget(), OptionBits(kEventHotKeyExclusive), &ref)
-        if status == noErr {
-            self.ref = ref
-            failure = nil
-            Self.handlers[id] = handler
-        } else if status == eventHotKeyExistsErr {
-            failure = "Another app is already using this shortcut."
-        } else {
-            failure = "macOS refused the shortcut (error \(status))."
+        guard status == noErr, let ref else {
+            throw Refused(reason: status == eventHotKeyExistsErr ? "Another app is already using this shortcut."
+                : "macOS refused the shortcut (error \(status)).")
         }
-    }
-
-    func unregister() {
-        if let ref { UnregisterEventHotKey(ref) }
-        ref = nil
-        Self.handlers[id] = nil
+        handlers[id] = handler
+        return {
+            UnregisterEventHotKey(ref)
+            handlers[id] = nil
+        }
     }
 
     private static func installHandler() {

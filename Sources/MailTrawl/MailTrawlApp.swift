@@ -22,7 +22,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // A menu bar app: no Dock icon (Info.plist says so too, via
         // LSUIElement; this covers running the bare executable).
         NSApp.setActivationPolicy(.accessory)
-        model.applyQuickSearchShortcut()
+        model.applyShortcut()
         // Development aid: `-MailTrawlShowQuick YES` opens quick search.
         if UserDefaults.standard.bool(forKey: "MailTrawlShowQuick") {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {

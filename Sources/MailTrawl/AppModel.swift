@@ -261,15 +261,17 @@ final class AppModel: ObservableObject {
 
     // MARK: Menu bar and quick search (see MenuBar.swift)
 
-    /// ⌃⌘M opens quick search from any app. On unless turned off in Settings.
+    /// The shortcut opens MailTrawl from any app. On unless turned off in Settings.
     @Published var quickSearchEnabled = UserDefaults.standard.object(forKey: "quickSearchEnabled") as? Bool ?? true {
         didSet {
             guard quickSearchEnabled != oldValue else { return }
             UserDefaults.standard.set(quickSearchEnabled, forKey: "quickSearchEnabled")
-            applyQuickSearchShortcut()
+            applyShortcut()
         }
     }
-    /// What ⌃⌘M opens.
+    /// Changed with `changeShortcut(to:)`.
+    @Published var shortcut = Shortcut(saved: UserDefaults.standard.object(forKey: "shortcut")) ?? .standard
+    /// What the shortcut opens.
     enum HotKeyTarget: String, CaseIterable, Identifiable {
         case quickSearch, fullWindow
         var id: String { rawValue }
@@ -278,9 +280,12 @@ final class AppModel: ObservableObject {
     @Published var hotKeyTarget = HotKeyTarget(rawValue: UserDefaults.standard.string(forKey: "hotKeyTarget") ?? "") ?? .quickSearch {
         didSet { UserDefaults.standard.set(hotKeyTarget.rawValue, forKey: "hotKeyTarget") }
     }
+    /// Why the shortcut last asked for doesn't work, in a sentence.
     @Published var hotKeyFailure: String?
     @Published var loginItemError: String?
-    var hotKey: HotKey?
+    /// Registers keys with macOS and returns what undoes it. Tests put their own here.
+    var registerHotKey: (Shortcut, @escaping () -> Void) throws -> () -> Void = { try HotKey.register($0, handler: $1) }
+    var unregisterHotKey: (() -> Void)?
     var quickPanel: QuickSearchPanel?
     var openMainWindow: (() -> Void)?
     var closeMainWindow: (() -> Void)?

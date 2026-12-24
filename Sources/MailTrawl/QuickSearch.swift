@@ -3,7 +3,7 @@ import Combine
 import SwiftUI
 import MailTrawlCore
 
-/// The ⌃⌘M quick search: a floating, Spotlight-style panel with the query
+/// Quick search: a floating, Spotlight-style panel with the query
 /// field and the top results. Return opens the selected message in Mail;
 /// ⌘Return carries the search to the full MailTrawl window. It has its own
 /// query, so it never disturbs the main window's search.

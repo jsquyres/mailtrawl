@@ -1,32 +1,47 @@
 import AppKit
-import Carbon.HIToolbox
 import ServiceManagement
 import SwiftUI
 import MailTrawlCore
 
 /// MailTrawl lives in the menu bar: it keeps running, and the index keeps
-/// current, with its window closed. ⌃⌘M opens the quick search panel from
-/// any app; the menu opens the full window, Settings, or quits.
+/// current, with its window closed. A shortcut opens the quick search panel
+/// from any app; the menu opens the full window, Settings, or quits.
 extension AppModel {
-    /// The global shortcut, shown in menus and Settings.
-    static let quickSearchShortcut = "⌃⌘M"
-
-    /// Registers or removes the ⌃⌘M shortcut to match the setting.
-    func applyQuickSearchShortcut() {
-        hotKey?.unregister()
-        hotKey = nil
-        guard quickSearchEnabled else {
-            hotKeyFailure = nil
-            return
+    /// Registers the shortcut, or removes it, to match the settings.
+    func applyShortcut() {
+        suspendShortcut()
+        hotKeyFailure = nil
+        guard quickSearchEnabled else { return }
+        do {
+            unregisterHotKey = try registerHotKey(shortcut) { [weak self] in self?.hotKeyPressed() }
+        } catch {
+            let reason = (error as? HotKey.Refused)?.reason ?? error.localizedDescription
+            hotKeyFailure = "\(shortcut.label) isn't available: \(reason)"
         }
-        let key = HotKey(keyCode: kVK_ANSI_M, modifiers: cmdKey | controlKey) { [weak self] in
-            self?.hotKeyPressed()
-        }
-        hotKeyFailure = key.failure
-        hotKey = key.failure == nil ? key : nil
     }
 
-    /// ⌃⌘M: quick search, or the full window, as chosen in Settings.
+    /// Lets go of the shortcut until `applyShortcut`.
+    func suspendShortcut() {
+        unregisterHotKey?()
+        unregisterHotKey = nil
+    }
+
+    /// Changes the shortcut and saves it. If macOS refuses the new keys, the
+    /// old ones stay, and Settings says why.
+    func changeShortcut(to new: Shortcut) {
+        let old = shortcut
+        shortcut = new
+        applyShortcut()
+        if let failure = hotKeyFailure {
+            shortcut = old
+            applyShortcut()
+            hotKeyFailure = failure
+        } else {
+            UserDefaults.standard.set(new.saved, forKey: "shortcut")
+        }
+    }
+
+    /// The shortcut: quick search, or the full window, as chosen in Settings.
     /// Pressing it again puts away what it brought up.
     func hotKeyPressed() {
         switch hotKeyTarget {
@@ -99,18 +114,18 @@ struct MenuBarMenu: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
-    private let hotKey = KeyboardShortcut("m", modifiers: [.command, .control])
 
     var body: some View {
-        // The ⌃⌘M label goes on whichever item the shortcut opens.
+        let hotKey = model.quickSearchEnabled ? model.shortcut.menuShortcut : nil
+        // The shortcut's label goes on whichever item the shortcut opens.
         Button("Quick Search") { model.toggleQuickSearch() }
-            .keyboardShortcut(model.quickSearchEnabled && model.hotKeyTarget == .quickSearch ? hotKey : nil)
+            .keyboardShortcut(model.hotKeyTarget == .quickSearch ? hotKey : nil)
         Button("Open MailTrawl") {
             NSApp.activate()
             openWindow(id: "main")
             model.requestQueryFocus()
         }
-        .keyboardShortcut(model.quickSearchEnabled && model.hotKeyTarget == .fullWindow ? hotKey : nil)
+        .keyboardShortcut(model.hotKeyTarget == .fullWindow ? hotKey : nil)
         Divider()
         Text(model.menuStatus)
         Divider()
