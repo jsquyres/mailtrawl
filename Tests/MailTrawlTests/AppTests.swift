@@ -1,4 +1,6 @@
 import AppKit
+import Carbon.HIToolbox
+import SwiftUI
 import Testing
 @testable import MailTrawl
 @testable import MailTrawlCore
@@ -585,5 +587,139 @@ struct AppVersionTests {
         let about = AppVersion.aboutOptions("0.1.0-dev (a2d0c94)")
         #expect(about[.applicationVersion] as? String == "0.1.0-dev (a2d0c94)")
         #expect(about[.version] as? String == "")
+    }
+}
+
+/// Never registers real keys, which would take them from the whole Mac, and
+/// leaves no saved shortcut behind.
+@MainActor
+@Suite(.serialized)
+struct ShortcutTests {
+    static let optionSpace = Shortcut(keyCode: kVK_Space, modifiers: optionKey)
+
+    final class Keys {
+        var registered: [Shortcut] = []
+        var taken: Shortcut?
+        var press: (() -> Void)?
+    }
+
+    func app() throws -> (TestApp, Keys) {
+        let t = try TestApp()
+        let keys = Keys()
+        t.model.shortcut = .standard
+        t.model.registerHotKey = { s, handler in
+            if s == keys.taken { throw HotKey.Refused(reason: "Another app is already using this shortcut.") }
+            keys.registered.append(s)
+            keys.press = handler
+            return { keys.registered.removeAll { $0 == s } }
+        }
+        t.model.applyShortcut()
+        return (t, keys)
+    }
+
+    func key(_ code: Int, _ flags: NSEvent.ModifierFlags) throws -> NSEvent {
+        try #require(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: flags, timestamp: 0, windowNumber: 0,
+                                      context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false,
+                                      keyCode: UInt16(code)))
+    }
+
+    @Test func labels() {
+        func label(_ code: Int, _ mods: Int) -> String {
+            Shortcut(keyCode: code, modifiers: mods).label { [kVK_ANSI_M: "m", kVK_ANSI_Keypad1: "1"][$0] }
+        }
+        #expect(label(kVK_ANSI_M, cmdKey | controlKey) == "⌃⌘M")
+        #expect(label(kVK_ANSI_M, cmdKey | shiftKey | optionKey | controlKey) == "⌃⌥⇧⌘M")
+        #expect(label(kVK_Space, optionKey) == "⌥Space")
+        #expect(label(kVK_F19, 0) == "F19") // among the keypad's codes
+        #expect(label(kVK_ANSI_Keypad1, controlKey) == "⌃Keypad 1")
+        #expect(label(kVK_ISO_Section, controlKey) == "⌃Key 10") // types nothing here
+    }
+
+    @Test func menusShowTheKeys() {
+        #expect(Self.optionSpace.menuShortcut == KeyboardShortcut(" ", modifiers: .option))
+        #expect(Shortcut(keyCode: kVK_F5, modifiers: shiftKey).menuShortcut
+            == KeyboardShortcut(KeyEquivalent("\u{F708}"), modifiers: .shift))
+        #expect(Shortcut(keyCode: kVK_ANSI_Keypad1, modifiers: controlKey).menuShortcut == nil)
+    }
+
+    /// Keys that people type, or that every app uses, aren't taken from them.
+    @Test func keysThatWontDo() {
+        func ok(_ code: Int, _ mods: Int) -> Bool { Shortcut(keyCode: code, modifiers: mods).problem == nil }
+        #expect(!ok(kVK_ANSI_M, 0))
+        #expect(!ok(kVK_ANSI_M, shiftKey))
+        #expect(!ok(kVK_ANSI_C, cmdKey))
+        #expect(ok(kVK_ANSI_C, cmdKey | shiftKey))
+        #expect(ok(kVK_ANSI_M, controlKey))
+        #expect(ok(kVK_Space, optionKey))
+        #expect(ok(kVK_F5, 0))
+    }
+
+    @Test func savingAndReading() {
+        #expect(Shortcut(saved: Self.optionSpace.saved) == Self.optionSpace)
+        #expect(Shortcut(saved: nil) == nil)
+        #expect(Shortcut(saved: "⌃⌘M") == nil)
+        #expect(Shortcut(saved: ["keyCode": 8, "modifiers": cmdKey]) == nil) // ⌘C
+        #expect(Shortcut(saved: ["keyCode": -1, "modifiers": controlKey]) == nil)
+        #expect(Shortcut(saved: ["keyCode": 8, "modifiers": -1]) == nil)
+    }
+
+    @Test func recordingChangesAndSavesTheShortcut() throws {
+        defer { UserDefaults.standard.removeObject(forKey: "shortcut") }
+        let (t, keys) = try app()
+        #expect(keys.registered == [.standard])
+        let recorder = ShortcutRecorder(app: t.model)
+        recorder.start()
+        #expect(keys.registered.isEmpty) // or pressing them would open MailTrawl
+        recorder.pressed(try key(kVK_ANSI_C, .command))
+        #expect(recorder.recording && recorder.problem != nil)
+        recorder.pressed(try key(kVK_Space, [.option, .capsLock]))
+        #expect(!recorder.recording && recorder.problem == nil)
+        #expect(t.model.shortcut == Self.optionSpace)
+        #expect(keys.registered == [Self.optionSpace])
+        #expect(Shortcut(saved: UserDefaults.standard.object(forKey: "shortcut")) == Self.optionSpace)
+    }
+
+    @Test func escapeKeepsTheShortcut() throws {
+        let (t, keys) = try app()
+        let recorder = ShortcutRecorder(app: t.model)
+        recorder.start()
+        recorder.pressed(try key(kVK_Escape, []))
+        #expect(!recorder.recording)
+        #expect(t.model.shortcut == .standard)
+        #expect(keys.registered == [.standard])
+        recorder.pressed(try key(kVK_Space, .option)) // no longer listening
+        #expect(t.model.shortcut == .standard)
+    }
+
+    /// Going to another window ends it, so the shortcut isn't left dead.
+    @Test func leavingTheWindowEndsRecording() throws {
+        let (t, keys) = try app()
+        let recorder = ShortcutRecorder(app: t.model)
+        recorder.start()
+        NotificationCenter.default.post(name: NSWindow.didResignKeyNotification, object: nil)
+        #expect(!recorder.recording)
+        #expect(keys.registered == [.standard])
+    }
+
+    /// Keys that another app has claimed leave the old shortcut working.
+    @Test func takenKeysKeepTheOldShortcut() throws {
+        let (t, keys) = try app()
+        keys.taken = Self.optionSpace
+        t.model.changeShortcut(to: Self.optionSpace)
+        #expect(t.model.shortcut == .standard)
+        #expect(keys.registered == [.standard])
+        #expect(t.model.hotKeyFailure == "⌥Space isn't available: Another app is already using this shortcut.")
+        #expect(UserDefaults.standard.object(forKey: "shortcut") == nil)
+        t.model.applyShortcut()
+        #expect(t.model.hotKeyFailure == nil)
+    }
+
+    @Test func turnedOffNothingIsRegistered() throws {
+        defer { UserDefaults.standard.removeObject(forKey: "quickSearchEnabled") }
+        let (t, keys) = try app()
+        t.model.quickSearchEnabled = false
+        #expect(keys.registered.isEmpty)
+        t.model.quickSearchEnabled = true
+        #expect(keys.registered == [.standard])
     }
 }

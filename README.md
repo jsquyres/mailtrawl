@@ -64,8 +64,9 @@ which case it starts in the menu bar only.
 (same syntax, with the same suggestions: Return or Tab inserts one, followed by a
 space, ready for the next term), move with ↑/↓, Return opens the message in Mail,
 ⌘Return shows the whole search in the MailTrawl window, Esc or a click elsewhere closes it.
-Settings can make the shortcut open the full window instead, or turn it off.
-If another app has claimed ⌃⌘M exclusively, Settings says so; macOS doesn't
+Settings can change the shortcut (click it, then press the keys you want), make it
+open the full window instead, or turn it off.
+If another app has claimed the keys exclusively, Settings says so; macOS doesn't
 report an app that shares it, so if the shortcut does nothing or does two
 things, look for another app using it. It needs no Accessibility or Input Monitoring permission.
 

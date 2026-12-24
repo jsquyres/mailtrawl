@@ -44,16 +44,14 @@ struct SettingsView: View {
             }
 
             Section {
-                Toggle("\(AppModel.quickSearchShortcut) opens MailTrawl from any app", isOn: $model.quickSearchEnabled)
-                Picker("\(AppModel.quickSearchShortcut) opens", selection: $model.hotKeyTarget) {
+                Toggle("\(model.shortcut.label) opens MailTrawl from any app", isOn: $model.quickSearchEnabled)
+                ShortcutRow(model: model)
+                    .disabled(!model.quickSearchEnabled)
+                Picker("\(model.shortcut.label) opens", selection: $model.hotKeyTarget) {
                     ForEach(AppModel.HotKeyTarget.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .disabled(!model.quickSearchEnabled)
-                if let failure = model.hotKeyFailure {
-                    Text("\(AppModel.quickSearchShortcut) isn't available: \(failure)")
-                        .foregroundStyle(Theme.warning)
-                }
                 Toggle("Open MailTrawl at login", isOn: Binding(
                     get: { model.opensAtLogin }, set: { model.opensAtLogin = $0 }))
                 if model.loginItemNeedsApproval {

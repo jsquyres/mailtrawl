@@ -45,7 +45,7 @@ filing stay.
 
 Two uses matter equally:
 
-- **Quick lookup:** press ⌃⌘M in any app, type, press Return, and the message
+- **Quick lookup:** press ⌃⌘M (or keys of your own) in any app, type, press Return, and the message
   opens in Mail. Seconds, keyboard only.
 - **Deep digging:** the full window, with a year-by-year overview, a form for
   common fields, a long result list and a preview.
@@ -634,7 +634,8 @@ hover report and whenever the rows are replaced.
 
 **Saved preferences** (user defaults): `showFields` (off), `splitFraction` (0.6),
 `includeHidden` (off), `useContacts` (off), `quickSearchEnabled` (on),
-`hotKeyTarget` (`quickSearch` or `fullWindow`).
+`hotKeyTarget` (`quickSearch` or `fullWindow`), `shortcut` (a dictionary of `keyCode`, a virtual
+key code, and `modifiers`, Carbon flags; ⌃⌘M if missing or not allowed).
 
 **Lifecycle.** A menu bar app with no Dock icon. Closing the window leaves it
 running. Opening it again from Finder shows the window. If macOS started it at
@@ -834,10 +835,24 @@ and "Re-check All Messages". No New Window.
 
 ## 14. Quick search, menu bar and shortcut
 
-**Shortcut:** ⌃⌘M system-wide, through Carbon's `RegisterEventHotKey`, which needs no
+**Shortcut:** ⌃⌘M unless changed in Settings, system-wide, through Carbon's `RegisterEventHotKey`, which needs no
 extra permission. Register it as exclusive; macOS then reports another app's
 exclusive claim (shown in Settings), but not a shared one. It toggles quick search,
 or, by preference, shows and hides the full window.
+
+**Changing it.** Clicking the shortcut in Settings records the next keys pressed there.
+
+- Let go of the current shortcut while recording, so that its keys can be pressed too.
+- Esc by itself, clicking the button again, or any window losing the keyboard ends it without a
+  change. The current shortcut then works again.
+- The keys must include ⌃ or ⌥, or be ⇧⌘ and a key, or be a function key with or without
+  modifiers. Otherwise say why and keep recording: ⌘ and a key would take Copy or the like from
+  every app. Caps Lock and fn don't count.
+- If macOS refuses the new keys, keep the old shortcut working, and say why.
+- Keep the key's place on the keyboard (its key code). Show what it types on the current layout,
+  as menus do: "⌃⌥⇧⌘M", "⌥Space", "F5", "⌃Keypad 1". A layout without Latin letters gives the
+  letters its shortcuts go by.
+- Keys that macOS or another app has already claimed may never reach the recorder.
 
 **Panel:** a borderless, non-activating `NSPanel` that can become key, so the app in
 front stays in front. Floating level, on all Spaces and over full-screen apps, 680 pt
@@ -871,8 +886,8 @@ hidden-folders setting and suggestions, and searches 120 ms after typing.
 
 **Menu bar icon:** a template image, 23 × 18 pt, drawn as vectors: a trawler with a
 wheelhouse, flag, boom and an envelope in its net. Menu: "Quick Search", "Open
-MailTrawl", a status line, "Settings…" (⌘,), "Quit MailTrawl" (⌘Q). Show ⌃⌘M next to
-whichever item it triggers.
+MailTrawl", a status line, "Settings…" (⌘,), "Quit MailTrawl" (⌘Q). Show the
+shortcut next to whichever item it triggers, except for keypad keys, which menus can't tell apart.
 
 ## 15. Settings
 
@@ -885,8 +900,10 @@ A grouped form, 520 pt wide.
 - **Name and address suggestions:** "Also use Contacts", then its state: waiting, reading,
   "{n} contacts have email addresses; {m} appear in your mail.", failed, or denied with a
   button to System Settings.
-- **Menu bar:** "⌃⌘M opens MailTrawl from any app"; "⌃⌘M opens" Quick search or Full window;
-  any conflict; "Open MailTrawl at login" (`SMAppService.mainApp`), with a button to
+- **Menu bar:** "⌃⌘M opens MailTrawl from any app"; "Shortcut", a button showing the keys, which
+  records new ones (section 14), with "Use ⌃⌘M" beside it once they differ; any conflict; "⌃⌘M
+  opens" Quick search or Full window. The first and last name the current shortcut, and all but the
+  first are disabled while it is off. Then "Open MailTrawl at login" (`SMAppService.mainApp`), with a button to
   Login Items if macOS wants approval.
 - **Index:** location, number of messages, "Re-check All Messages".
 - **Version**, last and without a heading: the version as section 16 describes it,
@@ -1085,7 +1102,10 @@ starting."; "MailTrawl can't search for that."
 - Menu bar: "MailTrawl lives in the menu bar. Closing its window leaves it running, so the index
   stays current; quit from the menu bar icon. Quick search is a small panel over the app you're
   in: type, then Return opens the message in Mail."
-- Shortcut: "⌃⌘M isn't available: {reason}", where the reason is "Another app is already using
+- Shortcut button: "Press the new keys, or Esc" while recording. Keys that won't do: "Hold down ⌃,
+  ⌥ or ⌘ as well, or use a function key." or "Add ⌃, ⌥ or ⇧. With ⌘ alone, other apps would lose a
+  shortcut of their own."
+- Shortcut: "⌃⌘M isn't available: {reason}", naming the keys asked for, where the reason is "Another app is already using
   this shortcut." or "macOS refused the shortcut (error {n})."
 - Login: "Allow MailTrawl in System Settings › General › Login Items.", "Couldn't change the login
   item: {error}"

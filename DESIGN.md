@@ -347,7 +347,7 @@ A floating list for the value being typed: names and addresses for `from:`, `to:
 - **Footer:** a keyboard hint ("↑↓ choose · Return insert · Esc close") in 10.5 pt slate, 5 pt by 12 pt padding, with a hairline above.
 
 ### Quick Search Panel
-The ⌃⌘M panel: a borderless window, 680 pt wide, that floats over the current app without activating MailTrawl. It opens centred on the pointer's screen, its top edge 18% of the way down, and grows and shrinks downward from that fixed edge.
+The panel that the shortcut opens (⌃⌘M unless changed): a borderless window, 680 pt wide, that floats over the current app without activating MailTrawl. It opens centred on the pointer's screen, its top edge 18% of the way down, and grows and shrinks downward from that fixed edge.
 - **Band:** 64 pt of signal red holding the trawler silhouette (30 pt wide, on-band white) and the same white query field as the window: 40 pt high, 8 pt radius, 20 pt text with visible syntax. The field has no lift shadow here.
 - **Results:** up to eight rows of 52 pt, padded 18 pt at the sides. The sender is 13 pt, medium when read and bold when unread, with the date right-aligned in 11.5 pt tabular slate; the subject is below in 12.5 pt slate. The selected row is the ink bar. The pointer selects as in the suggestion list.
 - **Suggestions:** the suggestion rows, 44 pt tall, or 30 pt for set answers, take the place of the results while a list is open.
