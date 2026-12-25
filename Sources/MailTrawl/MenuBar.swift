@@ -91,6 +91,20 @@ extension AppModel {
         }
     }
 
+    // MARK: Dock and app switcher
+
+    func applyDockSetting() {
+        setActivationPolicy(showInDock ? .regular : .accessory)
+    }
+
+    /// Whether coming to the front should open the window. Choosing MailTrawl
+    /// in the app switcher does nothing else to show that it worked. Not just
+    /// after a login launch: macOS may do that by itself, and nobody asked.
+    func opensWindow(whenShowing windows: Bool, now: Date = Date()) -> Bool {
+        let starting = loginLaunch.map { now.timeIntervalSince($0) < 5 } ?? false
+        return showInDock && !windows && !starting
+    }
+
     // MARK: Open at login
 
     var opensAtLogin: Bool {
@@ -130,8 +144,10 @@ struct MenuBarMenu: View {
         Text(model.menuStatus)
         Divider()
         Button("Settings…") {
-            NSApp.activate()
+            // In this order: MailTrawl coming to the front without a window
+            // would open the main one.
             openSettings()
+            NSApp.activate()
         }
         .keyboardShortcut(",")
         Button("Quit MailTrawl") { NSApp.terminate(nil) }

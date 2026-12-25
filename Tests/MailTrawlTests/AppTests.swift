@@ -659,6 +659,45 @@ struct SettingsHeightTests {
     }
 }
 
+@MainActor
+struct DockTests {
+    @Test func dockIconFollowsTheSetting() throws {
+        defer { UserDefaults.standard.removeObject(forKey: "showInDock") }
+        let t = try TestApp()
+        var policies: [NSApplication.ActivationPolicy] = []
+        t.model.setActivationPolicy = { policies.append($0) }
+        #expect(!t.model.showInDock) // off unless asked for
+        t.model.applyDockSetting()
+        t.model.showInDock = true
+        #expect(UserDefaults.standard.bool(forKey: "showInDock"))
+        t.model.showInDock = false
+        #expect(policies == [.accessory, .regular, .accessory])
+    }
+
+    /// Without the Dock icon, coming to the front opens nothing by itself.
+    @Test func theAppSwitcherOpensTheWindow() throws {
+        defer { UserDefaults.standard.removeObject(forKey: "showInDock") }
+        let t = try TestApp()
+        t.model.setActivationPolicy = { _ in }
+        #expect(!t.model.opensWindow(whenShowing: false))
+        t.model.showInDock = true
+        #expect(t.model.opensWindow(whenShowing: false))
+        #expect(!t.model.opensWindow(whenShowing: true))
+    }
+
+    /// Started at login, it stays out of the way even if macOS activates it.
+    @Test func loginLaunchOpensNoWindow() throws {
+        defer { UserDefaults.standard.removeObject(forKey: "showInDock") }
+        let t = try TestApp()
+        t.model.setActivationPolicy = { _ in }
+        t.model.showInDock = true
+        let start = Date(timeIntervalSince1970: 1_700_000_000)
+        t.model.loginLaunch = start
+        #expect(!t.model.opensWindow(whenShowing: false, now: start.addingTimeInterval(1)))
+        #expect(t.model.opensWindow(whenShowing: false, now: start.addingTimeInterval(60)))
+    }
+}
+
 /// Never registers real keys, which would take them from the whole Mac, and
 /// leaves no saved shortcut behind.
 @MainActor

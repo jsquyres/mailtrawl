@@ -55,10 +55,11 @@ turn it on in Settings or the menus. Copies of one message in several folders
 
 ## Menu bar and quick search
 
-MailTrawl lives in the menu bar, with no Dock icon. Closing its window leaves
-it running, so the index stays current; quit from the menu bar icon, which
-also opens the window and Settings. Settings can open MailTrawl at login, in
-which case it starts in the menu bar only.
+MailTrawl lives in the menu bar, with no Dock icon. Settings can also show it in
+the Dock and the app switcher (⌘Tab); macOS has no way to be in only one.
+Closing its window leaves it running, so the index stays current; quit from the
+menu bar icon, which also opens the window and Settings. Settings can open
+MailTrawl at login, in which case it starts without a window.
 
 **⌃⌘M**, from any app, opens a Spotlight-style quick search: type a query
 (same syntax, with the same suggestions: Return or Tab inserts one, followed by a

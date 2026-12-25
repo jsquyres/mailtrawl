@@ -635,13 +635,19 @@ hover report and whenever the rows are replaced.
 **Saved preferences** (user defaults): `showFields` (off), `splitFraction` (0.6),
 `includeHidden` (off), `useContacts` (off), `quickSearchEnabled` (on),
 `hotKeyTarget` (`quickSearch` or `fullWindow`), `shortcut` (a dictionary of `keyCode`, a virtual
-key code, and `modifiers`, Carbon flags; ⌃⌘M if missing or not allowed).
+key code, and `modifiers`, Carbon flags; ⌃⌘M if missing or not allowed), `showInDock` (off).
 
-**Lifecycle.** A menu bar app with no Dock icon. Closing the window leaves it
-running. Opening it again from Finder shows the window. If macOS started it at
+**Lifecycle.** A menu bar app, with no Dock icon unless Settings asks for one. Closing the window
+leaves it running. Opening it again from Finder shows the window. If macOS started it at
 login, show no window: check in `applicationDidFinishLaunching` that the current
 Apple event is `kAEOpenApplication` with `keyAELaunchedAsLogInItem` (it isn't
 available earlier), and close the window whichever of the two appears first.
+
+**Dock and app switcher.** macOS puts an app in both or in neither, so there is one setting: the
+activation policy is `.regular` with it and `.accessory` without, changed at once and at launch.
+`LSUIElement` stays, so that no icon flashes up when it is off. With it on, coming to the front
+without a window, as from the app switcher (⌘Tab), opens the main window; but not in the first
+5 s after a login launch, when macOS may bring it forward by itself.
 
 **Development flags** (launch arguments, optional): `-MailTrawlInitialQuery q`,
 `-MailTrawlSelectFirst YES`, `-MailTrawlFocusResults YES`, `-MailTrawlTypeQuery q`,
@@ -906,7 +912,8 @@ bottom edge below the screen, move it up.
 - **Menu bar:** "⌃⌘M opens MailTrawl from any app"; "Shortcut", a button showing the keys, which
   records new ones (section 14), with "Use ⌃⌘M" beside it once they differ; any conflict; "⌃⌘M
   opens" Quick search or Full window. The first and last name the current shortcut, and all but the
-  first are disabled while it is off. Then "Open MailTrawl at login" (`SMAppService.mainApp`), with a button to
+  first are disabled while it is off. Then "Show MailTrawl in the Dock and app switcher" and
+  "Open MailTrawl at login" (`SMAppService.mainApp`), with a button to
   Login Items if macOS wants approval.
 - **Index:** location, number of messages, "Re-check All Messages".
 - **Version**, last and without a heading: the version as section 16 describes it,
@@ -1029,7 +1036,8 @@ Check by hand in the built app:
 7. ⌃⌘M from a full-screen app, a query and Return at once open the right message.
 8. At 860 pt wide nothing overlaps or runs off, in Light and Dark Mode.
 9. With VoiceOver, every control has a name and the year route can be adjusted.
-10. After a login with "Open MailTrawl at login" on, only the menu bar icon appears.
+10. After a login with "Open MailTrawl at login" on, the menu bar icon appears, and the Dock icon
+    if Settings asks for it, but no window.
 11. Idle for a minute, it uses almost no CPU.
 
 ## 19. More wording

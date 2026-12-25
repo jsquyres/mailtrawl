@@ -283,6 +283,17 @@ final class AppModel: ObservableObject {
     /// Why the shortcut last asked for doesn't work, in a sentence.
     @Published var hotKeyFailure: String?
     @Published var loginItemError: String?
+    /// Whether MailTrawl is in the Dock and the app switcher. macOS has no way
+    /// to be in only one of them.
+    @Published var showInDock = UserDefaults.standard.bool(forKey: "showInDock") {
+        didSet {
+            guard showInDock != oldValue else { return }
+            UserDefaults.standard.set(showInDock, forKey: "showInDock")
+            applyDockSetting()
+        }
+    }
+    /// Tests put their own here.
+    var setActivationPolicy: (NSApplication.ActivationPolicy) -> Void = { NSApp.setActivationPolicy($0) }
     /// Registers keys with macOS and returns what undoes it. Tests put their own here.
     var registerHotKey: (Shortcut, @escaping () -> Void) throws -> () -> Void = { try HotKey.register($0, handler: $1) }
     var unregisterHotKey: (() -> Void)?
@@ -291,6 +302,9 @@ final class AppModel: ObservableObject {
     var closeMainWindow: (() -> Void)?
     /// Set when macOS started MailTrawl at login; read once.
     var launchedAtLogin = false
+
+    /// When that was, if it did.
+    var loginLaunch: Date?
 
     func takeLoginLaunch() -> Bool {
         defer { launchedAtLogin = false }

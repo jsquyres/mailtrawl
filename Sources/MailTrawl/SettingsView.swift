@@ -129,6 +129,12 @@ struct SettingsForm: View {
                 }
                 .pickerStyle(.segmented)
                 .disabled(!model.quickSearchEnabled)
+                Toggle("Show MailTrawl in the Dock and app switcher", isOn: Binding(
+                    get: { model.showInDock }, set: { on in
+                        model.showInDock = on
+                        // Leaving the Dock sends the app to the back.
+                        NSApp.activate()
+                    }))
                 Toggle("Open MailTrawl at login", isOn: Binding(
                     get: { model.opensAtLogin }, set: { model.opensAtLogin = $0 }))
                 if model.loginItemNeedsApproval {
