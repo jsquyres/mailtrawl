@@ -26,7 +26,7 @@ MailTrawl indexes Mail.app's own local store (read-only) instead of making a sec
 
 ## Operating Context
 
-- Lives in the menu bar, with no Dock icon. Closing the window leaves it running so the index stays current. It can open at login, and then starts in the menu bar only.
+- Lives in the menu bar, with no Dock icon unless Settings asks for one, which also puts it in the app switcher (⌘Tab). Closing the window leaves it running so the index stays current. It can open at login, and then starts without a window.
 - Runs alongside Mail.app; opening a result hands off to Mail via the message's Message-ID.
 - Requires Full Disk Access to read `~/Library/Mail`. Without it MailTrawl can do nothing, so the blocked state must say exactly what to do and open the right System Settings pane.
 - First full index of ~275k messages takes about 2 minutes; afterwards updates are incremental. Indexing progress and freshness should be visible but quiet.

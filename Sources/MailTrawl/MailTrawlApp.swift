@@ -18,10 +18,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // appeared by now; whichever comes second closes it.
         let atLogin = Self.isLoginLaunch(NSAppleEventManager.shared().currentAppleEvent)
         model.launchedAtLogin = atLogin
+        model.loginLaunch = atLogin ? Date() : nil
         if let close = model.closeMainWindow, model.takeLoginLaunch() { close() }
-        // A menu bar app: no Dock icon (Info.plist says so too, via
-        // LSUIElement; this covers running the bare executable).
-        NSApp.setActivationPolicy(.accessory)
+        // A menu bar app: no Dock icon unless asked for in Settings.
+        // Info.plist (LSUIElement) keeps one from showing up before this.
+        model.applyDockSetting()
         model.applyShortcut()
         // Development aid: `-MailTrawlShowQuick YES` opens quick search.
         if UserDefaults.standard.bool(forKey: "MailTrawlShowQuick") {
@@ -52,6 +53,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// Closing the window leaves MailTrawl in the menu bar, still indexing.
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+
+    /// Chosen in the app switcher, perhaps with its window closed.
+    func applicationDidBecomeActive(_ notification: Notification) {
+        // Windows that come along with this are on screen by the next turn.
+        DispatchQueue.main.async {
+            MainActor.assumeIsolated {
+                let shown = NSApp.windows.contains { $0.styleMask.contains(.titled) && ($0.isVisible || $0.isMiniaturized) }
+                if self.model.opensWindow(whenShowing: shown) { self.model.showMainWindow() }
+            }
+        }
+    }
 
     /// Opening MailTrawl again (Finder, Spotlight) shows the window.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
