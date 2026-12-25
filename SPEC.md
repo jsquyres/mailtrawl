@@ -891,7 +891,10 @@ shortcut next to whichever item it triggers, except for keypad keys, which menus
 
 ## 15. Settings
 
-A grouped form, 520 pt wide.
+A grouped form, 520 pt wide. It is as tall as its contents, or as its screen has room for
+between the menu bar and the Dock; then it scrolls, and flashes its scroll bar on opening.
+Follow the window to another screen, and changes to the screen. If growing would put its
+bottom edge below the screen, move it up.
 
 - **Accounts to index:** a switch per account with "{n} messages" or "not indexed", and
   a footer saying that turning one off removes its messages from the index, not from
