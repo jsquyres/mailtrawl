@@ -590,6 +590,75 @@ struct AppVersionTests {
     }
 }
 
+/// Settings is as tall as its contents, or as the screen allows, and scrolls.
+@MainActor
+struct SettingsHeightTests {
+    /// The window's height, and how much of the form is out of sight.
+    func layout(room: CGFloat) async throws -> (height: CGFloat, hidden: CGFloat) {
+        let t = try TestApp()
+        let host = NSHostingView(rootView: SettingsForm(room: room).environmentObject(t.model))
+        // The form lays out its rows only in a window; this one isn't shown.
+        let window = NSWindow(contentRect: .zero, styleMask: [.titled], backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
+        window.contentView = host
+        window.setContentSize(host.fittingSize)
+        func scroller(_ v: NSView) -> NSScrollView? {
+            (v as? NSScrollView) ?? v.subviews.lazy.compactMap(scroller).first
+        }
+        let scroll = try #require(scroller(host))
+        #expect(await settle {
+            window.setContentSize(host.fittingSize)
+            window.layoutIfNeeded()
+            return (scroll.documentView?.frame.height ?? 0) > 0
+        })
+        let form = try #require(scroll.documentView)
+        return (host.frame.height, form.frame.height - scroll.contentView.bounds.height)
+    }
+
+    @Test func scrollsOnlyWhenTheScreenIsTooLow() async throws {
+        let tall = try await layout(room: 5000)
+        #expect(tall.height > 700 && tall.height < 2000)
+        #expect(tall.hidden <= 0)
+        let low = try await layout(room: 500)
+        #expect(low.height == 500)
+        #expect(abs(low.hidden - (tall.height - 500)) < 2)
+    }
+
+    @Test func roomIsTheScreenLessTheTitleBar() {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 300, height: 300), styleMask: [.titled],
+                              backing: .buffered, defer: true)
+        let bar = window.frame.height - 300
+        #expect(bar > 0)
+        #expect(ScreenRoom.room(for: window, on: NSRect(x: 0, y: 50, width: 1000, height: 800)) == 800 - bar)
+    }
+
+    /// A window that grows downward past the Dock moves up; others stay put.
+    @Test func windowsStayAboveTheBottomEdge() {
+        let visible = NSRect(x: 0, y: 50, width: 1000, height: 800)
+        func y(_ y: CGFloat, _ height: CGFloat) -> CGFloat {
+            ScreenRoom.bottom(of: NSRect(x: 9, y: y, width: 300, height: height), on: visible)
+        }
+        #expect(y(-100, 400) == 50)
+        #expect(y(200, 400) == 200)
+        #expect(y(-100, 800) == 50) // fills it exactly
+    }
+
+    /// Dragged to another screen, it isn't pulled away from the pointer.
+    @Test func draggingToAnotherScreenDoesNotMoveIt() {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 300, height: 300), styleMask: [.titled],
+                              backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
+        let room = ScreenRoom()
+        let start = window.frame.minY // where macOS put it on this screen
+        let upper = NSRect(x: 0, y: start + 100, width: 1000, height: 700)
+        room.update(window, on: upper, moving: false)
+        #expect(window.frame.minY == start)
+        #expect(room.room == ScreenRoom.room(for: window, on: upper))
+        room.update(window, on: upper, moving: true)
+        #expect(window.frame.minY == start + 100)
+    }
+}
+
 /// Never registers real keys, which would take them from the whole Mac, and
 /// leaves no saved shortcut behind.
 @MainActor

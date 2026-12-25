@@ -2,8 +2,85 @@ import ServiceManagement
 import SwiftUI
 import MailTrawlCore
 
+/// The Settings window: no taller than its screen has room for.
 struct SettingsView: View {
+    @StateObject private var screen = ScreenRoom()
+
+    var body: some View {
+        SettingsForm(room: screen.room)
+            .background(ScreenRoom.Reader(screen: screen))
+    }
+}
+
+/// How tall a window's content can be on the screen that the window is on,
+/// clear of the menu bar and the Dock.
+@MainActor
+final class ScreenRoom: ObservableObject {
+    @Published private(set) var room = (NSScreen.main?.visibleFrame.height ?? 800) - 28
+
+    static func room(for window: NSWindow, on visible: NSRect) -> CGFloat {
+        visible.height - (window.frame.height - window.contentLayoutRect.height)
+    }
+
+    /// Where the window's bottom edge should be: where it is, or higher if
+    /// that is below the screen.
+    static func bottom(of frame: NSRect, on visible: NSRect) -> CGFloat { max(frame.minY, visible.minY) }
+
+    /// `moving` allows the window to be moved up: not while it is being
+    /// dragged from one screen to another.
+    func update(_ window: NSWindow, on visible: NSRect, moving: Bool) {
+        let new = Self.room(for: window, on: visible)
+        if new != room { room = new }
+        // Too tall still, it will shrink and come back here.
+        let y = Self.bottom(of: window.frame, on: visible)
+        if moving, y != window.frame.minY, window.frame.height <= visible.height {
+            window.setFrameOrigin(NSPoint(x: window.frame.minX, y: y))
+        }
+    }
+
+    /// Follows its window from screen to screen, and the screen's changes.
+    struct Reader: NSViewRepresentable {
+        let screen: ScreenRoom
+
+        func makeNSView(context: Context) -> NSView { Follower(screen) }
+        func updateNSView(_ view: NSView, context: Context) {}
+    }
+
+    private final class Follower: NSView {
+        let screen: ScreenRoom
+
+        init(_ screen: ScreenRoom) {
+            self.screen = screen
+            super.init(frame: .zero)
+        }
+
+        required init?(coder: NSCoder) { nil }
+
+        override func viewDidMoveToWindow() {
+            let center = NotificationCenter.default
+            center.removeObserver(self)
+            guard let window else { return }
+            center.addObserver(self, selector: #selector(changedScreen), name: NSWindow.didChangeScreenNotification, object: window)
+            center.addObserver(self, selector: #selector(changed), name: NSWindow.didResizeNotification, object: window)
+            center.addObserver(self, selector: #selector(changed),
+                               name: NSApplication.didChangeScreenParametersNotification, object: nil)
+            // Not during the layout that put it here.
+            DispatchQueue.main.async { [weak self] in self?.changed() }
+        }
+
+        @objc private func changed() { update(moving: true) }
+        @objc private func changedScreen() { update(moving: false) }
+
+        private func update(moving: Bool) {
+            guard let window, let visible = window.screen?.visibleFrame else { return }
+            screen.update(window, on: visible, moving: moving)
+        }
+    }
+}
+
+struct SettingsForm: View {
     @EnvironmentObject var model: AppModel
+    let room: CGFloat
 
     var body: some View {
         Form {
@@ -96,7 +173,9 @@ struct SettingsView: View {
             }
         }
         .formStyle(.grouped)
+        .scrollIndicatorsFlash(onAppear: true)
         .frame(width: 520)
+        .frame(maxHeight: room)
         .fixedSize(horizontal: false, vertical: true)
         .onAppear { model.refreshLists() }
     }
