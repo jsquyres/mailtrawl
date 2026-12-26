@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0](https://github.com/jsquyres/mailtrawl/compare/v0.3.0...v0.4.0) (2026-12-26)
+
+
+### Features
+
+* show MailTrawl in the Dock and app switcher ([92e3c4c](https://github.com/jsquyres/mailtrawl/commit/92e3c4c8a966b285aceb52108f8598a1f9e888c5))
+
+
+### Bug Fixes
+
+* scroll Settings when it is too tall for the screen ([f743ef8](https://github.com/jsquyres/mailtrawl/commit/f743ef8496d3fa7b4a7f073719e86bbfb78b3dc9))
+
 ## [0.3.0](https://github.com/jsquyres/mailtrawl/compare/v0.2.0...v0.3.0) (2026-12-24)
 
 
